@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuiz Interaktif Bahasa Arab</title>
+    <!-- Fon Arab yang jelas -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c7a7b; }
+        .arab {
+            font-family: 'Amiri', serif;
+            font-size: 28px;
+            direction: rtl;
+        }
+        .card {
+            background: #e6fffa;
+            border: 2px solid #81e6d9;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        /* Gaya Butang MCQ */
+        .btn-pilihan {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 12px;
+            font-size: 16px;
+            background: #319795;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-pilihan:hover { background: #285e61; }
+        
+        /* Gaya Tap-to-Match (Mesra Telefon & PC) */
+        .match-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .col { width: 45%; }
+        .item-btn {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #cbd5e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .selected { background: #fefcbf; border-color: #d69e2e; }
+        .matched { background: #c6f6d5; border-color: #38a169; color: #22543d; pointer-events: none; }
+        
+        /* Gaya Isi Tempat Kosong */
+        select {
+            padding: 8px;
+            font-size: 20px;
+            font-family: 'Amiri', serif;
+            border-radius: 5px;
+            border: 2px solid #319795;
+        }
+        .btn-semak {
+            background: #dd6b20;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🕌 Kuiz Bahasa Arab: Peralatan Sekolah</h1>
+    <p>Selesaikan ketiga-tiga aktiviti di bawah!</p>
+
+    <!-- AKTIVITI 1: PADANKAN (KLIK UNTUK PADAN - MESRA TELEFON) -->
+    <div class="card">
+        <h3>Aktiviti 1: Klik Perkataan Arab & Padankan Maksudnya</h3>
+        <div class="match-grid">
+            <div class="col">
+                <button class="item-btn arab" onclick="pilihArab(this, 'pen')">قَلَمٌ</button>
+                <button class="item-btn arab" onclick="pilihArab(this, 'buku')">كِتَابٌ</button>
+                <button class="item-btn arab" onclick="pilihArab(this, 'beg')">حَقِيبَةٌ</button>
+            </div>
+            <div class="col">
+                <button class="item-btn" onclick="pilihMelayu(this, 'buku')">Buku</button>
+                <button class="item-btn" onclick="pilihMelayu(this, 'beg')">Beg Sekolah</button>
+                <button class="item-btn" onclick="pilihMelayu(this, 'pen')">Pen</button>
+            </div>
+        </div>
+        <p id="status-match" style="font-weight:bold; color:#2b6cb0;"></p>
+    </div>
+
+    <!-- AKTIVITI 2: MCQ -->
+    <div class="card">
+        <h3>Aktiviti 2: Pilih Jawapan yang Betul</h3>
+        <p>Apakah maksud perkataan <span class="arab">مِسْطَرَةٌ</span> ?</p>
+        <button class="btn-pilihan" onclick="semakMCQ(false)">Pemadam</button>
+        <button class="btn-pilihan" onclick="semakMCQ(true)">Pembaris</button>
+        <button class="btn-pilihan" onclick="semakMCQ(false)">Meja</button>
+        <p id="status-mcq" style="font-weight:bold;"></p>
+    </div>
+
+    <!-- AKTIVITI 3: ISI TEMPAT KOSONG -->
+    <div class="card">
+        <h3>Aktiviti 3: Lengkapkan Ayat</h3>
+        <p class="arab">هَذَا 
+            <select id="jawapan-kosong">
+                <option value="">-- Pilih --</option>
+                <option value="salah">سَبُّورَةٌ</option>
+                <option value="betul">كُرْسِيٌّ</option>
+            </select>
+            جَدِيدٌ
+        </p>
+        <p><small>(Petunjuk: Ini <b>kerusi</b> baharu)</small></p>
+        <button class="btn-semak" onclick="semakKosong()">Semak Jawapan</button>
+        <p id="status-kosong" style="font-weight:bold;"></p>
+    </div>
+</div>
+
+<script>
+    // Logik Padankan
+    let pilihanArabSemasa = null;
+    let butangArabSemasa = null;
+
+    function pilihArab(btn, nilai) {
+        if(butangArabSemasa) butangArabSemasa.classList.remove('selected');
+        pilihanArabSemasa = nilai;
+        butangArabSemasa = btn;
+        btn.classList.add('selected');
+    }
+
+    function pilihMelayu(btn, nilai) {
+        if (!pilihanArabSemasa) {
+            document.getElementById('status-match').innerText = "Sila klik perkataan Arab di sebelah kiri dahulu!";
+            return;
+        }
+        if (pilihanArabSemasa === nilai) {
+            btn.classList.add('matched');
+            butangArabSemasa.classList.add('matched');
+            butangArabSemasa.classList.remove('selected');
+            document.getElementById('status-match').innerText = "✅ Tepat sekali!";
+            pilihanArabSemasa = null;
+            butangArabSemasa = null;
+        } else {
+            document.getElementById('status-match').innerText = "❌ Salah, cuba padankan semula.";
+        }
+    }
+
+    // Logik MCQ
+    function semakMCQ(betul) {
+        const status = document.getElementById('status-mcq');
+        if (betul) {
+            status.innerText = "🎉 Tahniah! Jawapan anda betul (Pembaris).";
+            status.style.color = "green";
+        } else {
+            status.innerText = "❌ Kurang tepat. Cuba lagi!";
+            status.style.color = "red";
+        }
+    }
+
+    // Logik Isi Tempat Kosong
+    function semakKosong() {
+        const val = document.getElementById('jawapan-kosong').value;
+        const status = document.getElementById('status-kosong');
+        if (val === "betul") {
+            status.innerText = "🌟 Syabas! هَذَا كُرْسِيٌّ جَدِيدٌ (Ini kerusi baharu).";
+            status.style.color = "green";
+        } else {
+            status.innerText = "❌ Cuba pilih perkataan untuk 'kerusi'.";
+            status.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
