@@ -3,199 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuiz Interaktif Bahasa Arab</title>
-    <!-- Fon Arab yang jelas -->
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>Explorace Bahasa Arab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #2b6cb0;
+            --primary-dark: #1a365d;
+            --success: #2f855a;
+            --warning: #dd6b20;
+            --bg: #ebf8ff;
+        }
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f0f4f8;
-            color: #333;
+            background-color: var(--bg);
+            color: #2d3748;
             margin: 0;
-            padding: 20px;
+            padding: 15px;
             text-align: center;
         }
         .container {
-            max-width: 700px;
+            max-width: 600px;
             margin: auto;
             background: white;
             padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
         }
-        h1 { color: #2c7a7b; }
         .arab {
             font-family: 'Amiri', serif;
-            font-size: 28px;
+            font-size: 32px;
             direction: rtl;
+            line-height: 1.8;
+            color: var(--primary-dark);
         }
-        .card {
-            background: #e6fffa;
-            border: 2px solid #81e6d9;
+        /* Bar Kemajuan (Progress) */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: #edf2f7;
+            padding: 8px;
             border-radius: 10px;
-            padding: 15px;
-            margin: 20px 0;
         }
-        /* Gaya Butang MCQ */
+        .step {
+            flex: 1;
+            padding: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            color: #718096;
+        }
+        .step.active { background: var(--primary); color: white; }
+        .step.done { background: var(--success); color: white; }
+
+        /* Kotak Soalan */
+        .mission-box {
+            background: #f7fafc;
+            border: 2px solid #cbd5e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
         .btn-pilihan {
             display: block;
-            width: 80%;
-            margin: 10px auto;
-            padding: 12px;
-            font-size: 16px;
-            background: #319795;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .btn-pilihan:hover { background: #285e61; }
-        
-        /* Gaya Tap-to-Match (Mesra Telefon & PC) */
-        .match-grid {
-            display: flex;
-            justify-content: space-around;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        .col { width: 45%; }
-        .item-btn {
             width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            border: 2px solid #cbd5e0;
+            margin: 10px 0;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
             background: white;
-            border-radius: 8px;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
             cursor: pointer;
-            font-weight: bold;
+            transition: 0.2s;
         }
-        .selected { background: #fefcbf; border-color: #d69e2e; }
-        .matched { background: #c6f6d5; border-color: #38a169; color: #22543d; pointer-events: none; }
-        
-        /* Gaya Isi Tempat Kosong */
-        select {
-            padding: 8px;
-            font-size: 20px;
-            font-family: 'Amiri', serif;
-            border-radius: 5px;
-            border: 2px solid #319795;
+        .btn-pilihan:hover { background: var(--primary); color: white; }
+
+        input[type="text"] {
+            width: 85%;
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 10px;
         }
-        .btn-semak {
-            background: #dd6b20;
+        .btn-action {
+            background: var(--warning);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
+            padding: 12px 24px;
             font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
             cursor: pointer;
-            margin-top: 10px;
+        }
+
+        /* Kotak Hint (Terbuka selepas jawab betul) */
+        .hint-box {
+            background: #f0fff4;
+            border: 2px dashed #38a169;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            animation: popIn 0.4s ease;
+        }
+        .btn-next {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+        .feedback { font-weight: bold; margin-top: 10px; min-height: 24px; }
+        .hidden { display: none; }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🕌 Kuiz Bahasa Arab: Peralatan Sekolah</h1>
-    <p>Selesaikan ketiga-tiga aktiviti di bawah!</p>
+    <h2 style="color: var(--primary-dark); margin-top: 0;">🧭 Explorace Bahasa Arab</h2>
+    
+    <!-- INDIKATOR CHECKPOINT -->
+    <div class="progress-bar" id="progress-bar">
+        <div class="step" id="ind-0">CP 1</div>
+        <div class="step" id="ind-1">CP 2</div>
+        <div class="step" id="ind-2">CP 3</div>
+        <div class="step" id="ind-3">CP 4</div>
+    </div>
 
-    <!-- AKTIVITI 1: PADANKAN (KLIK UNTUK PADAN - MESRA TELEFON) -->
-    <div class="card">
-        <h3>Aktiviti 1: Klik Perkataan Arab & Padankan Maksudnya</h3>
-        <div class="match-grid">
-            <div class="col">
-                <button class="item-btn arab" onclick="pilihArab(this, 'pen')">قَلَمٌ</button>
-                <button class="item-btn arab" onclick="pilihArab(this, 'buku')">كِتَابٌ</button>
-                <button class="item-btn arab" onclick="pilihArab(this, 'beg')">حَقِيبَةٌ</button>
-            </div>
-            <div class="col">
-                <button class="item-btn" onclick="pilihMelayu(this, 'buku')">Buku</button>
-                <button class="item-btn" onclick="pilihMelayu(this, 'beg')">Beg Sekolah</button>
-                <button class="item-btn" onclick="pilihMelayu(this, 'pen')">Pen</button>
-            </div>
+    <!-- PAPARAN MISI CHECKPOINT -->
+    <div id="game-area">
+        <div class="mission-box">
+            <span id="cp-label" style="background: #bee3f8; color: #2a4365; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;"></span>
+            <h3 id="cp-title" style="margin: 12px 0 8px;"></h3>
+            <div id="cp-question"></div>
+            <div id="cp-input-area" style="margin-top: 15px;"></div>
+            <div id="feedback" class="feedback"></div>
         </div>
-        <p id="status-match" style="font-weight:bold; color:#2b6cb0;"></p>
+
+        <!-- KOTAK HINT LOKASI SETERUSNYA -->
+        <div id="hint-area" class="hint-box hidden">
+            <h3 style="color: var(--success); margin-top: 0;">🔓 Misi Berjaya!</h3>
+            <p style="font-size: 14px; color: #2f855a; margin-bottom: 5px;">Pembayang ke Checkpoint Seterusnya:</p>
+            <div id="hint-text" style="font-size: 18px; font-weight: bold; background: white; padding: 12px; border-radius: 8px; border: 1px solid #c6f6d5;"></div>
+            <button class="btn-next" onclick="keCheckpointSeterusnya()">Saya Sudah Sampai! Buka Soalan Seterusnya ➡</button>
+        </div>
     </div>
 
-    <!-- AKTIVITI 2: MCQ -->
-    <div class="card">
-        <h3>Aktiviti 2: Pilih Jawapan yang Betul</h3>
-        <p>Apakah maksud perkataan <span class="arab">مِسْطَرَةٌ</span> ?</p>
-        <button class="btn-pilihan" onclick="semakMCQ(false)">Pemadam</button>
-        <button class="btn-pilihan" onclick="semakMCQ(true)">Pembaris</button>
-        <button class="btn-pilihan" onclick="semakMCQ(false)">Meja</button>
-        <p id="status-mcq" style="font-weight:bold;"></p>
-    </div>
-
-    <!-- AKTIVITI 3: ISI TEMPAT KOSONG -->
-    <div class="card">
-        <h3>Aktiviti 3: Lengkapkan Ayat</h3>
-        <p class="arab">هَذَا 
-            <select id="jawapan-kosong">
-                <option value="">-- Pilih --</option>
-                <option value="salah">سَبُّورَةٌ</option>
-                <option value="betul">كُرْسِيٌّ</option>
-            </select>
-            جَدِيدٌ
-        </p>
-        <p><small>(Petunjuk: Ini <b>kerusi</b> baharu)</small></p>
-        <button class="btn-semak" onclick="semakKosong()">Semak Jawapan</button>
-        <p id="status-kosong" style="font-weight:bold;"></p>
+    <!-- PAPARAN TAMAT EXPLORACE -->
+    <div id="finish-area" class="hidden">
+        <div style="background: #fefcbf; border: 3px solid #d69e2e; border-radius: 15px; padding: 25px;">
+            <div style="font-size: 50px;">🏆</div>
+            <h2 style="color: #744210;">TAHNIAH! EXPLORACE TAMAT</h2>
+            <p>Kumpulan anda telah berjaya menyelesaikan semua checkpoint dengan cemerlang!</p>
+            <div style="background: white; padding: 15px; border-radius: 10px; margin: 15px 0; border: 1px dashed #b7791f;">
+                <p style="margin: 0; font-size: 13px; color: #718096;">KOD PENGESAHAN GURU:</p>
+                <h1 style="margin: 5px 0; color: #2f855a; letter-spacing: 3px;">ARAB-JUARA26</h1>
+            </div>
+            <p style="font-size: 14px;">Sila tunjukkan skrin ini kepada guru di garisan penamat.</p>
+            <button onclick="resetGame()" style="background: none; border: none; color: #718096; text-decoration: underline; cursor: pointer; margin-top: 15px; font-size: 12px;">Main Semula (Reset)</button>
+        </div>
     </div>
 </div>
 
 <script>
-    // Logik Padankan
-    let pilihanArabSemasa = null;
-    let butangArabSemasa = null;
+    // TETAPAN SOALAN & HINT SETIAP CHECKPOINT
+    // Cikgu boleh ubah suai soalan, jawapan, dan lokasi hint di sini!
+    const checkpoints = [
+        {
+            label: "CHECKPOINT 1",
+            tajuk: "Teka Objek di Sekeliling",
+            jenis: "mcq",
+            soalan: "Apakah maksud perkataan <div class='arab'>مَكْتَبَةٌ</div>",
+            pilihan: [
+                { teks: "Kantin Sekolah", betul: false },
+                { teks: "Perpustakaan", betul: true },
+                { teks: "Padang Sekolah", betul: false }
+            ],
+            hint: "📍 Bergerak menuju ke <b>المَكْتَبَةُ (Perpustakaan)</b>! Cari sampul berwarna biru di tepi pintu masuk."
+        },
+        {
+            label: "CHECKPOINT 2",
+            tajuk: "Terjemahkan Perkataan",
+            jenis: "teks",
+            soalan: "Taip maksud dalam Bahasa Melayu bagi perkataan: <div class='arab'>حَدِيقَةٌ</div>",
+            jawapanBetul: ["taman", "taman bunga", "kebun"], // Terima mana-mana jawapan ini
+            hint: "📍 Seterusnya, pergi ke <b>الحَدِيقَةُ (Taman Sains / Taman Bunga Sekolah)</b> berhampiran pondok bacaan."
+        },
+        {
+            label: "CHECKPOINT 3",
+            tajuk: "Lengkapkan Ayat",
+            jenis: "mcq",
+            soalan: "Tempat murid membeli makanan waktu rehat ialah... <div class='arab'>أَشْتَرِي الطَّعَامَ فِي ...</div>",
+            pilihan: [
+                { teks: "<span class='arab'>الْمَطْعَمِ</span> (Kantin)", betul: true },
+                { teks: "<span class='arab'>الْمُصَلَّى</span> (Surau)", betul: false },
+                { teks: "<span class='arab'>الْفَصْلِ</span> (Kelas)", betul: false }
+            ],
+            hint: "📍 Lari ke <b>الْمَطْعَمُ (Kantin Sekolah)</b>! Cari guru penjaga di meja hujung."
+        },
+        {
+            label: "CHECKPOINT 4 (TERAKHIR)",
+            tajuk: "Kod Rahsia Terakhir",
+            jenis: "teks",
+            soalan: "Berapakah bilangan huruf dalam perkataan <div class='arab'>مَدْرَسَةٌ</div> (Taip nombor sahaja, cth: 3)",
+            jawapanBetul: ["5", "lima"],
+            hint: "🏁 Patah balik ke <b>الدِّيوَانُ / قَاعَةُ الْمَدْرَسَةِ (Dewan Sekolah)</b> untuk tamatkan permainan!"
+        }
+    ];
 
-    function pilihArab(btn, nilai) {
-        if(butangArabSemasa) butangArabSemasa.classList.remove('selected');
-        pilihanArabSemasa = nilai;
-        butangArabSemasa = btn;
-        btn.classList.add('selected');
-    }
+    // Ambil rekod checkpoint semasa dari memori pelayar (supaya tak hilang bila refresh)
+    let cpSemasa = parseInt(localStorage.getItem('explorace_cp')) || 0;
 
-    function pilihMelayu(btn, nilai) {
-        if (!pilihanArabSemasa) {
-            document.getElementById('status-match').innerText = "Sila klik perkataan Arab di sebelah kiri dahulu!";
+    function paparCheckpoint() {
+        // Kemas kini bar kemajuan
+        for (let i = 0; i < checkpoints.length; i++) {
+            const el = document.getElementById(`ind-${i}`);
+            el.className = 'step';
+            if (i < cpSemasa) el.classList.add('done');
+            if (i === cpSemasa) el.classList.add('active');
+        }
+
+        // Jika semua checkpoint selesai
+        if (cpSemasa >= checkpoints.length) {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('finish-area').classList.remove('hidden');
             return;
         }
-        if (pilihanArabSemasa === nilai) {
-            btn.classList.add('matched');
-            butangArabSemasa.classList.add('matched');
-            butangArabSemasa.classList.remove('selected');
-            document.getElementById('status-match').innerText = "✅ Tepat sekali!";
-            pilihanArabSemasa = null;
-            butangArabSemasa = null;
-        } else {
-            document.getElementById('status-match').innerText = "❌ Salah, cuba padankan semula.";
+
+        const data = checkpoints[cpSemasa];
+        document.getElementById('cp-label').innerText = data.label;
+        document.getElementById('cp-title').innerText = data.tajuk;
+        document.getElementById('cp-question').innerHTML = data.soalan;
+        document.getElementById('feedback').innerText = "";
+        document.getElementById('hint-area').classList.add('hidden');
+
+        const inputArea = document.getElementById('cp-input-area');
+        inputArea.innerHTML = "";
+
+        if (data.jenis === "mcq") {
+            data.pilihan.forEach(p => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-pilihan';
+                btn.innerHTML = p.teks;
+                btn.onclick = () => semakMCQ(p.betul);
+                inputArea.appendChild(btn);
+            });
+        } else if (data.jenis === "teks") {
+            inputArea.innerHTML = `
+                <input type="text" id="jawapan-teks" placeholder="Taip jawapan di sini...">
+                <br>
+                <button class="btn-action" onclick="semakTeks()">Hantar Jawapan</button>
+            `;
         }
     }
 
-    // Logik MCQ
+    function bukaHint() {
+        const data = checkpoints[cpSemasa];
+        document.getElementById('hint-text').innerHTML = data.hint;
+        document.getElementById('hint-area').classList.remove('hidden');
+        
+        // Matikan semua butang input supaya tak tekan berkali-kali
+        document.querySelectorAll('#cp-input-area button, #cp-input-area input').forEach(el => el.disabled = true);
+    }
+
     function semakMCQ(betul) {
-        const status = document.getElementById('status-mcq');
+        const fb = document.getElementById('feedback');
         if (betul) {
-            status.innerText = "🎉 Tahniah! Jawapan anda betul (Pembaris).";
-            status.style.color = "green";
+            fb.innerText = "✅ Tepat sekali!";
+            fb.style.color = "green";
+            bukaHint();
         } else {
-            status.innerText = "❌ Kurang tepat. Cuba lagi!";
-            status.style.color = "red";
+            fb.innerText = "❌ Salah! Cuba pilih jawapan lain.";
+            fb.style.color = "red";
         }
     }
 
-    // Logik Isi Tempat Kosong
-    function semakKosong() {
-        const val = document.getElementById('jawapan-kosong').value;
-        const status = document.getElementById('status-kosong');
-        if (val === "betul") {
-            status.innerText = "🌟 Syabas! هَذَا كُرْسِيٌّ جَدِيدٌ (Ini kerusi baharu).";
-            status.style.color = "green";
+    function semakTeks() {
+        const input = document.getElementById('jawapan-teks').value.trim().toLowerCase();
+        const fb = document.getElementById('feedback');
+        const senaraiBetul = checkpoints[cpSemasa].jawapanBetul;
+
+        if (senaraiBetul.includes(input)) {
+            fb.innerText = "✅ Tepat sekali!";
+            fb.style.color = "green";
+            bukaHint();
         } else {
-            status.innerText = "❌ Cuba pilih perkataan untuk 'kerusi'.";
-            status.style.color = "red";
+            fb.innerText = "❌ Jawapan kurang tepat. Cuba semak ejaan dan cuba lagi!";
+            fb.style.color = "red";
         }
     }
+
+    function keCheckpointSeterusnya() {
+        cpSemasa++;
+        localStorage.setItem('explorace_cp', cpSemasa); // Simpan kemajuan
+        paparCheckpoint();
+    }
+
+    function resetGame() {
+        if (confirm("Anda pasti mahu mula semula dari Checkpoint 1?")) {
+            cpSemasa = 0;
+            localStorage.setItem('explorace_cp', 0);
+            document.getElementById('finish-area').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+            paparCheckpoint();
+        }
+    }
+
+    // Mulakan permainan apabila laman dibuka
+    paparCheckpoint();
 </script>
 
 </body>
