@@ -1,330 +1,281 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explorace Bahasa Arab</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2b6cb0;
-            --primary-dark: #1a365d;
-            --success: #2f855a;
-            --warning: #dd6b20;
-            --bg: #ebf8ff;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg);
-            color: #2d3748;
-            margin: 0;
-            padding: 15px;
-            text-align: center;
-        }
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 16px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-        }
-        .arab {
-            font-family: 'Amiri', serif;
-            font-size: 32px;
-            direction: rtl;
-            line-height: 1.8;
-            color: var(--primary-dark);
-        }
-        /* Bar Kemajuan (Progress) */
-        .progress-bar {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-            background: #edf2f7;
-            padding: 8px;
-            border-radius: 10px;
-        }
-        .step {
-            flex: 1;
-            padding: 6px;
-            font-size: 13px;
-            font-weight: bold;
-            border-radius: 6px;
-            color: #718096;
-        }
-        .step.active { background: var(--primary); color: white; }
-        .step.done { background: var(--success); color: white; }
-
-        /* Kotak Soalan */
-        .mission-box {
-            background: #f7fafc;
-            border: 2px solid #cbd5e0;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 15px;
-        }
-        .btn-pilihan {
-            display: block;
-            width: 100%;
-            margin: 10px 0;
-            padding: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            background: white;
-            color: var(--primary-dark);
-            border: 2px solid var(--primary);
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-pilihan:hover { background: var(--primary); color: white; }
-
-        input[type="text"] {
-            width: 85%;
-            padding: 12px;
-            font-size: 18px;
-            border: 2px solid var(--primary);
-            border-radius: 8px;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        .btn-action {
-            background: var(--warning);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        /* Kotak Hint (Terbuka selepas jawab betul) */
-        .hint-box {
-            background: #f0fff4;
-            border: 2px dashed #38a169;
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 20px;
-            animation: popIn 0.4s ease;
-        }
-        .btn-next {
-            background: var(--success);
-            color: white;
-            border: none;
-            padding: 14px 25px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-top: 15px;
-            width: 100%;
-        }
-        .feedback { font-weight: bold; margin-top: 10px; min-height: 24px; }
-        .hidden { display: none; }
-        
-        @keyframes popIn {
-            0% { transform: scale(0.9); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qalam Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f0ef;--card:#fff;--ink:#14323a;--teal:#0f6e70;--line:#c9dcda;--ok:#1b7f45;--no:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2','Noto Naskh Arabic',sans-serif;padding:12px}
+main{width:100%;max-width:700px;background:var(--card);border-radius:18px;padding:20px 16px;border-top:8px solid var(--teal);box-shadow:0 10px 35px #0f4c4e22}
+@media(min-width:768px){body{align-items:center;padding:40px}main{padding:36px 44px}}
+h1{margin:0 0 4px;font-size:1.8rem;text-align:center}
+h1+div{text-align:center}
+button{font:inherit;color:inherit;cursor:pointer;width:100%;min-height:58px;padding:10px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;line-height:1.9}
+button:hover:enabled{border-color:var(--teal)}
+button:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+button:disabled{cursor:default}
+input{display:block;font:inherit;width:100%;min-height:58px;padding:10px 16px;border:2px solid var(--line);border-radius:12px;text-align:center}
+table{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}tr.me{background:#fff3c4;font-weight:700}
+.list{display:grid;gap:10px;margin-top:16px}
+.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:1.35rem;font-weight:600}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0;font-size:.9rem}
+.badge{background:var(--ink);color:#fff;border-radius:6px;padding:2px 10px;font-weight:700}
+.q{font-size:1.8rem;line-height:2.3;font-weight:600;margin:8px 0}
+[dir=rtl]{text-align:right}[dir=ltr]{text-align:left}
+.opt{font-size:1.6rem;line-height:2.1}
+.opt[dir=ltr]{font-size:1.05rem}
+.opt.ok{background:#dcf3e4;border-color:var(--ok)}
+.opt.no{background:#fbe2e0;border-color:var(--no)}
+.img-placeholder{border:2px dashed var(--teal);border-radius:12px;background:#f3f8f7;height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:.85rem;overflow:hidden}
+.img-placeholder img{max-width:100%;max-height:100%}
+.fb{font-weight:700;margin:14px 0;line-height:2}
+.q,.opt[dir=rtl]{font-family:'Noto Naskh Arabic','Traditional Arabic',serif}
+.link{border:0;min-height:44px;text-decoration:underline}
+.score{font-size:3.5rem;font-weight:700;text-align:center;color:var(--teal)}
+</style>
 </head>
 <body>
-
-<div class="container">
-    <h2 style="color: var(--primary-dark); margin-top: 0;">🧭 Explorace Bahasa Arab</h2>
-    
-    <!-- INDIKATOR CHECKPOINT -->
-    <div class="progress-bar" id="progress-bar">
-        <div class="step" id="ind-0">CP 1</div>
-        <div class="step" id="ind-1">CP 2</div>
-        <div class="step" id="ind-2">CP 3</div>
-        <div class="step" id="ind-3">CP 4</div>
-    </div>
-
-    <!-- PAPARAN MISI CHECKPOINT -->
-    <div id="game-area">
-        <div class="mission-box">
-            <span id="cp-label" style="background: #bee3f8; color: #2a4365; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;"></span>
-            <h3 id="cp-title" style="margin: 12px 0 8px;"></h3>
-            <div id="cp-question"></div>
-            <div id="cp-input-area" style="margin-top: 15px;"></div>
-            <div id="feedback" class="feedback"></div>
-        </div>
-
-        <!-- KOTAK HINT LOKASI SETERUSNYA -->
-        <div id="hint-area" class="hint-box hidden">
-            <h3 style="color: var(--success); margin-top: 0;">🔓 Misi Berjaya!</h3>
-            <p style="font-size: 14px; color: #2f855a; margin-bottom: 5px;">Pembayang ke Checkpoint Seterusnya:</p>
-            <div id="hint-text" style="font-size: 18px; font-weight: bold; background: white; padding: 12px; border-radius: 8px; border: 1px solid #c6f6d5;"></div>
-            <button class="btn-next" onclick="keCheckpointSeterusnya()">Saya Sudah Sampai! Buka Soalan Seterusnya ➡</button>
-        </div>
-    </div>
-
-    <!-- PAPARAN TAMAT EXPLORACE -->
-    <div id="finish-area" class="hidden">
-        <div style="background: #fefcbf; border: 3px solid #d69e2e; border-radius: 15px; padding: 25px;">
-            <div style="font-size: 50px;">🏆</div>
-            <h2 style="color: #744210;">TAHNIAH! EXPLORACE TAMAT</h2>
-            <p>Kumpulan anda telah berjaya menyelesaikan semua checkpoint dengan cemerlang!</p>
-            <div style="background: white; padding: 15px; border-radius: 10px; margin: 15px 0; border: 1px dashed #b7791f;">
-                <p style="margin: 0; font-size: 13px; color: #718096;">KOD PENGESAHAN GURU:</p>
-                <h1 style="margin: 5px 0; color: #2f855a; letter-spacing: 3px;">ARAB-JUARA26</h1>
-            </div>
-            <p style="font-size: 14px;">Sila tunjukkan skrin ini kepada guru di garisan penamat.</p>
-            <button onclick="resetGame()" style="background: none; border: none; color: #718096; text-decoration: underline; cursor: pointer; margin-top: 15px; font-size: 12px;">Main Semula (Reset)</button>
-        </div>
-    </div>
-</div>
-
+<main id="app"></main>
 <script>
-    // TETAPAN SOALAN & HINT SETIAP CHECKPOINT
-    // Cikgu boleh ubah suai soalan, jawapan, dan lokasi hint di sini!
-    const checkpoints = [
-        {
-            label: "CHECKPOINT 1",
-            tajuk: "Teka Objek di Sekeliling",
-            jenis: "mcq",
-            soalan: "Apakah maksud perkataan <div class='arab'>مَكْتَبَةٌ</div>",
-            pilihan: [
-                { teks: "Kantin Sekolah", betul: false },
-                { teks: "Perpustakaan", betul: true },
-                { teks: "Padang Sekolah", betul: false }
-            ],
-            hint: "📍 Bergerak menuju ke <b>المَكْتَبَةُ (Perpustakaan)</b>! Cari sampul berwarna biru di tepi pintu masuk."
-        },
-        {
-            label: "CHECKPOINT 2",
-            tajuk: "Terjemahkan Perkataan",
-            jenis: "teks",
-            soalan: "Taip maksud dalam Bahasa Melayu bagi perkataan: <div class='arab'>حَدِيقَةٌ</div>",
-            jawapanBetul: ["taman", "taman bunga", "kebun"], // Terima mana-mana jawapan ini
-            hint: "📍 Seterusnya, pergi ke <b>الحَدِيقَةُ (Taman Sains / Taman Bunga Sekolah)</b> berhampiran pondok bacaan."
-        },
-        {
-            label: "CHECKPOINT 3",
-            tajuk: "Lengkapkan Ayat",
-            jenis: "mcq",
-            soalan: "Tempat murid membeli makanan waktu rehat ialah... <div class='arab'>أَشْتَرِي الطَّعَامَ فِي ...</div>",
-            pilihan: [
-                { teks: "<span class='arab'>الْمَطْعَمِ</span> (Kantin)", betul: true },
-                { teks: "<span class='arab'>الْمُصَلَّى</span> (Surau)", betul: false },
-                { teks: "<span class='arab'>الْفَصْلِ</span> (Kelas)", betul: false }
-            ],
-            hint: "📍 Lari ke <b>الْمَطْعَمُ (Kantin Sekolah)</b>! Cari guru penjaga di meja hujung."
-        },
-        {
-            label: "CHECKPOINT 4 (TERAKHIR)",
-            tajuk: "Kod Rahsia Terakhir",
-            jenis: "teks",
-            soalan: "Berapakah bilangan huruf dalam perkataan <div class='arab'>مَدْرَسَةٌ</div> (Taip nombor sahaja, cth: 3)",
-            jawapanBetul: ["5", "lima"],
-            hint: "🏁 Patah balik ke <b>الدِّيوَانُ / قَاعَةُ الْمَدْرَسَةِ (Dewan Sekolah)</b> untuk tamatkan permainan!"
-        }
-    ];
+// Setiap soalan: [tahap, soalan, [JAWAPAN BETUL dahulu, pilihan lain...], fail gambar, nota gambar]
+// Pilihan dikocok secara automatik semasa kuiz.
+const P="مَا هَذَا / هَذِهِ؟";
+const T=[
+["غُرْفَتِي",[
+["A1",P,["سَرِيرٌ","كُرْسِيٌّ","خِزَانَةٌ","مِرْآةٌ"],"katil.png","Katil"],
+["A1","أَنْظُرُ إِلَى وَجْهِي فِي ______.",["الْمِرْآةُ","الْمِكْوَاةُ","الْمِرْوَحَةُ","السَّلَّةُ"]],
+["A2","لَمْ نَشْرَبِ الشَّايَ فِي الْمَكْتَبِ هَذَا الصَّبَاحَ لِأَنَّ ______ الْكَهْرَبَائِيَّةَ لَا تَعْمَلُ.",["الْغَلَّايَةَ","السَّلَّةَ","الْمَكِينَةَ","السَّيَّارَةَ"]],
+["B1","عِنْدَمَا تَنْتَهِي مِنْ تَنَاوُلِ طَعَامِكَ فِي الْحَدِيقَةِ الْعَامَّةِ، يَجِبُ أَنْ تَضَعَ الْأَكْيَاسَ وَالْعُلَبَ الْفَارِغَةَ فِي ______ لِلْحِفَاظِ عَلَى نَظَافَةِ الْمَكَانِ.",["السَّلَّة","الْخِزَانَة","السَّرِير","الْمَكْتَب"]],
+["",'Which sentence means "I sit on my chair while studying"?',["أَنَا أَجْلِسُ عَلَى الْكُرْسِيِّ عِنْدَمَا أَدْرُسُ","أَنَا أَنَامُ عَلَى سَرِيرِي","أَنَا أَضَعُ مَلَابِسِي فِي الْخِزَانَةِ","أَنَا أَنْظُرُ إِلَى الْمِرْآةِ قَبْلَ أَنْ أَخْرُجَ"]]]],
+["الْمَطْعَمُ",[
+["A1",P,["مِغْسَلَة","طَاوِلَة","مِلْعَقَة","مَشْرُوب"],"sinki.png","Sinki"],
+["A1","أَنَا جَائِعٌ، أُرِيدُ أَنْ آكُلَ ______.",["الْأَرُزَّ بِالدَّجَاجِ","الْعَصِيرَ","الْقَهْوَةَ","السُّكَّرَ"]],
+["A2","نَضَعُ ______ عَلَى الطَّاوِلَةِ قَبْلَ الْأَكْلِ.",["أَدَوَاتِ الطَّعَامِ","الْمَلَابِسَ النَّظِيفَةَ","الْمَشْرُوبَاتِ","الْأَشْجَارَ"]],
+["B1","بَعْدَ الِانْتِهَاءِ مِنْ تَنَاوُلِ الْوَجْبَةِ فِي الْمَطْعَمِ، تَوَجَّهَ الزَّبُونُ إِلَى ______ لِطَلَبِ الْفَاتُورَةِ وَدَفْعِ الْمَبْلَغِ الْمَطْلُوبِ.",["صُنْدُوقِ الدَّفْعِ","مَدْخَلِ الْمَبْنَى","قَاعَةِ الِانْتِظَارِ","مَوْقِفِ السَّيَّارَاتِ"]],
+["","Which statement is supported by the cafeteria vocabulary?",["أَشْرَبُ الْمَاءَ بَعْدَ الْأَكْلِ","أَضَعُ الْكُتُبَ فِي الْمِغْسَلَةِ","أَلْبَسُ الْمِكْوَاةَ","أَنَامُ عَلَى السَّرِيرِ بَعْدَ الْأَكْلِ"]]]],
+["غُرْفَةُ التِّلْفَازِ وَالْقِرَاءَةِ",[
+["A1",P,["كَنَبَةٌ","رَفُّ الْكُتُبِ","تِلْفَازٌ","كِتَابٌ"],"sofa.png","Sofa"],
+["A1","أَسْمَعُ الْمُوسِيقَى بِـ ______.",["مُكَبِّرِ الصَّوْتِ","مُكَيِّفِ الْهَوَاءِ","طَاوِلَةِ الْقَهْوَةِ","كَنَبَةٍ"]],
+["A2","نَجْلِسُ فِي غُرْفَةِ الْجُلُوسِ وَنَضَعُ الْفَنَاجِينَ وَالْحَلْوَى عَلَى ______ أَمَامَ الْأَرِيكَةِ.",["طَاوِلَةِ الْقَهْوَةِ","الدُّولَابِ","الْكَنَبَةِ","رُفُوفِ الْكُتُبِ"]],
+["B1","بِسَبَبِ ارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ بِشَكْلٍ كَبِيرٍ فِي فَصْلِ الصَّيْفِ، أَصْبَحَ مِنَ الصَّعْبِ الْعَمَلُ فِي الْمَكْتَبِ دُونَ تَشْغِيلِ ______ لِتَبْرِيدِ الْغُرْفَةِ.",["مُكَيِّفِ الْهَوَاءِ","التِّلْفَازِ","السَّمَّاعَةِ","الْغَلَّايَةِ"]],
+["",'Which sentence means "I sit on the sofa to relax"?',["أَجْلِسُ عَلَى الْكَنَبَةِ لِأَسْتَرِيحَ","الْكِتَابُ عَلَى رَفِّ الْكُتُبِ","أُشَاهِدُ التِّلْفَازَ مَعَ صَدِيقِي","أَضَعُ الْهَاتِفَ عَلَى طَاوِلَةِ الْقَهْوَةِ"]]]],
+["الْمَغْسَلَةُ",[
+["A1",P,["غَسَّالَة","دَلْوٌ","سَلَّةُ الْمَلَابِسِ","مَقْعَدٌ"],"mesin-basuh.png","Mesin basuh"],
+["A1","نُعَلِّقُ الْمَلَابِسَ الْمُبَلَّلَةَ عَلَى ______.",["مُجَفِّفِ الْمَلَابِسِ","غَسَّالَةٍ","مُنَعِّمِ الْمَلَابِسِ","دَلْوٍ"]],
+["A2","أَمْلَأُ ______ بِالْمَاءِ وَالصَّابُونِ قَبْلَ أَنْ أُنَظِّفَ أَرْضِيَّةَ الْمَطْبَخِ.",["الدَّلْوَ","مُجَفِّفَ الْمَلَابِسِ","الْغَسَّالَةَ","الْمَقْعَدَ"]],
+["B1","بِسَبَبِ اسْتِمْرَارِ هُطُولِ الْأَمْطَارِ طَوَالَ الْأُسْبُوعِ، تَعَذَّرَ عَلَيْنَا نَشْرُ الْغَسِيلِ فِي الْخَارِجِ، فَاضْطَرَرْنَا إِلَى اسْتِخْدَامِ ______ الْكَهْرَبَائِيِّ لِتَجْفِيفِ الثِّيَابِ بِسُرْعَةٍ.",["مُجَفِّفِ الْمَلَابِسِ","الْغَسَّالَةِ","سَلَّةِ الْمَلَابِسِ","مُنَعِّمِ الْمَلَابِسِ"]],
+["","Where do you put dirty clothes?",["سَلَّةُ الْمَلَابِسِ","مَقْعَدٌ","مُنَظِّفُ الْمَلَابِسِ","مُجَفِّفُ الْمَلَابِسِ"]]]],
+["مَكْتَبُ الْمَحَلَّةِ",[
+["A1",P,["لَوْحَةُ الْإِعْلَانَاتِ","جِهَازُ الطِّبَاعَةِ","مِنْضَدَةُ الْخِدْمَةِ","كَنَبَةٌ"],"papan-kenyataan.png","Papan kenyataan"],
+["A1","أَعْمَلُ عَلَى ______ فِي الْمَكْتَبِ.",["الْحَاسُوبِ الْمَكْتَبِيِّ","جِهَازِ النَّسْخِ وَالطِّبَاعَةِ","الْمَكْتَبِ الْإِدَارِيِّ","مِنْضَدَةِ الْخِدْمَةِ"]],
+["A2","أَمْلَأُ ______ بِاسْمِي وَعُنْوَانِي قَبْلَ أَنْ أُسَجِّلَ فِي النَّادِي الرِّيَاضِيِّ.",["الِاسْتِمَارَةَ","الْحَقِيبَةَ","الْوِسَادَةَ","الْمِظَلَّةَ"]],
+["B1","عِنْدَ مُغَادَرَةِ الْمَبْنَى فِي نِهَايَةِ الدَّوَامِ، يُطْلَبُ مِنَ الْمُوَظَّفِينَ إِعَادَةُ مَفَاتِيحِ الْمَكَاتِبِ وَوَضْعُهَا فِي ______ الْمُخَصَّصِ لِذَلِكَ لِضَمَانِ عَدَمِ ضَيَاعِهَا.",["صُنْدُوقِ الْمَفَاتِيحِ","مَوْقِفِ السَّيَّارَاتِ","قَاعَةِ الِاجْتِمَاعَاتِ","سَلَّةِ الْمُهْمَلَاتِ"]],
+["",'Which sentence means "I go to the service counter to ask for assistance"?',["أَذْهَبُ إِلَى مِنْضَدَةِ الْخِدْمَةِ لِطَلَبِ الْمُسَاعَدَةِ","أَمْلَأُ الِاسْتِمَارَةَ وَأُقَدِّمُهَا إِلَى الْمَكْتَبِ","أَجْلِسُ عَلَى الْكَنَبَةِ وَأَنْتَظِرُ دَوْرِي","أَحْفَظُ الْمِفْتَاحَ فِي خِزَانَةِ الْمَفَاتِيحِ"]]]],
+["الْحَمَّامُ",[
+["A1",P,["صَابُونٌ","مِرْآةٌ","شَامْبُو","مِرْحَاضٌ"],"sabun.png","Sabun"],
+["A1","أَغْسِلُ يَدَيَّ بِالْمَاءِ وَالصَّابُونِ فِي ______.",["الْحَمَّامِ","الْحَدِيقَةِ","الْمَطْبَخِ","الْمَسْجِدِ"]],
+["A2","بَعْدَ اسْتِخْدَامِ الْمِرْحَاضِ، أَضْغَطُ عَلَى ______ لِتَنْظِيفِهِ بِالْمَاءِ.",["زِرِّ التَّصْرِيفِ","جَرَسِ الْبَابِ","مِفْتَاحِ السَّيَّارَةِ","شَاشَةِ الْهَاتِفِ"]],
+["B1","بِسَبَبِ وُجُودِ عُطْلٍ فِي أَنَابِيبِ الْمِيَاهِ وَإِجْرَاءِ أَعْمَالِ الصِّيَانَةِ الطَّارِئَةِ، تَمَّ إِغْلَاقُ ______ فِي الطَّابَقِ الثَّانِي مُؤَقَّتًا، وَيُرْجَى مِنَ الزُّوَّارِ اسْتِخْدَامُ الْمَرَافِقِ الْمَوْجُودَةِ فِي الطَّابَقِ الْأَرْضِيِّ.",["دَوْرَاتِ الْمِيَاهِ","قَاعَاتِ الْمُحَاضَرَاتِ","مَخَارِجِ الطَّوَارِئِ","مَصَاعِدِ الْمَبْنَى"]],
+["","What do you use to wash your hair?",["شَامْبُو","سِيفُونُ الْحَمَّامِ","مِرْآةٌ","مِرْحَاضٌ"]]]],
+["الْحَدِيقَةُ / سَاحَةُ الْمَحَلَّةِ",[
+["A1",P,["عَرِيشَةٌ","زُهُورٌ","حَوْضُ الْأَسْمَاكِ","مَصَابِيحُ الْحَدِيقَةِ"],"gazebo.png","Gazebo / wakaf"],
+["A1","أَسْقِي الْأَزْهَارَ وَالْأَشْجَارَ فِي ______.",["الْحَدِيقَةِ","الْمَلْعَبِ","الْمَحَلِّ التِّجَارِيِّ","السُّوقِ"]],
+["A2","يَزْرَعُ جَدِّي ______ فِي حَدِيقَةِ الْمَنْزِلِ، مِثْلَ التُّفَّاحِ وَالْبُرْتُقَالِ.",["الْأَشْجَارَ الْمُثْمِرَةَ","الْأَزْهَارَ الصَّغِيرَةَ","الْحَشَائِشَ الْجَافَّةَ","الْخُضْرَوَاتِ الْوَرَقِيَّةَ"]],
+["B1","مَعَ بِدَايَةِ فَصْلِ الرَّبِيعِ، قَرَّرَ أَبِي تَجْهِيزَ حَدِيقَةِ الْمَنْزِلِ لِلزِّرَاعَةِ، فَذَهَبَ إِلَى الْمَتْجَرِ لِشِرَاءِ بَعْضِ ______ مِثْلَ الْمِجْرَفَةِ وَمِقَصِّ التَّقْلِيمِ وَمَرَشِّ الْمَاءِ.",["أَدَوَاتِ الْبَسْتَنَةِ","أَدَوَاتِ السِّبَاكَةِ","أَدَوَاتِ الْخِيَاطَةِ","أَدَوَاتِ الطِّبَاعَةِ"]],
+["","Where does the fish swim?",["فِي الْحَوْضِ","فَوْقَ الْأَشْجَارِ","فِي الْعَرِيشَةِ","فِي الْحَدِيقَةِ"]]]],
+["الْمُصَلَّى",[
+["A1",P,["مُصْحَفٌ","سُبْحَةٌ","مِيكْرُوفُون","إِزَارٌ"],"mushaf.png","Mushaf di atas rehal"],
+["A1","أَنْظُرُ إِلَى ______ قَبْلَ الصَّلَاةِ.",["سَاعَةِ الْأَذَانِ","طَاوِلَةِ الطَّعَامِ","حَقِيبَةِ الْمَدْرَسَةِ","سَرِيرِ النَّوْمِ"]],
+["A2","بَعْدَ أَنْ أَتَوَضَّأَ، أَفْرُشُ ______ عَلَى الْأَرْضِ نَحْوَ الْقِبْلَةِ لِأُصَلِّيَ الظُّهْرَ.",["سَجَّادَةَ الصَّلَاةِ","مِفْرَشَ الطَّاوِلَةِ","سِتَارَةَ النَّافِذَةِ","غِطَاءَ السَّرِيرِ"]],
+["B1","عِنْدَمَا وَصَلَ الْمُسَافِرُ إِلَى الْمَسْجِدِ قَبْلَ إِقَامَةِ صَلَاةِ الْجَمَاعَةِ بِدَقَائِقَ، سَأَلَ أَحَدَ الْحَاضِرِينَ عَنْ مَوْقِعِ ______ لِكَيْ يَتَوَضَّأَ بِسُرْعَةٍ قَبْلَ أَنْ يَبْدَأَ الْإِمَامُ الصَّلَاةَ.",["مَكَانِ الْوُضُوءِ","سَجَّادَةِ الصَّلَاةِ","مُصْحَفٍ","إِزَارٍ"]],
+["","What is إِزَارٌ in the vocabulary of the Musalla?",["Kain Pelikat","Prayer Mat","Microphone","Prayer Beads"]]]]
+];
 
-    // Ambil rekod checkpoint semasa dari memori pelayar (supaya tak hilang bila refresh)
-    let cpSemasa = parseInt(localStorage.getItem('explorace_cp')) || 0;
+const app=document.getElementById('app');
+let set=[],i=0,score=0,last=null;
+const dir=s=>/^[A-Za-z]/.test(s)?'ltr':'rtl';
+const mix=a=>{a=[...a];for(let n=a.length-1;n>0;n--){const r=Math.random()*(n+1)|0;[a[n],a[r]]=[a[r],a[n]]}return a};
+function el(tag,cls,text,parent=app){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e}
+function btn(text,cls,fn,parent){const b=el('button',cls,text,parent);b.onclick=fn;return b}
 
-    function paparCheckpoint() {
-        // Kemas kini bar kemajuan
-        for (let i = 0; i < checkpoints.length; i++) {
-            const el = document.getElementById(`ind-${i}`);
-            el.className = 'step';
-            if (i < cpSemasa) el.classList.add('done');
-            if (i === cpSemasa) el.classList.add('active');
-        }
+let level='';
+const NAME={A1:'Beginner',A2:'Intermediate',B1:'Upper Intermediate'};
+const pick=t=>t[1].filter(q=>!level||q[0]===level);
+const count=list=>list.reduce((n,t)=>n+pick(t).length,0);
 
-        // Jika semua checkpoint selesai
-        if (cpSemasa >= checkpoints.length) {
-            document.getElementById('game-area').classList.add('hidden');
-            document.getElementById('finish-area').classList.remove('hidden');
-            return;
-        }
+let here=-1; // tempat yang sedang dijawab
 
-        const data = checkpoints[cpSemasa];
-        document.getElementById('cp-label').innerText = data.label;
-        document.getElementById('cp-title').innerText = data.tajuk;
-        document.getElementById('cp-question').innerHTML = data.soalan;
-        document.getElementById('feedback').innerText = "";
-        document.getElementById('hint-area').classList.add('hidden');
+// TAMPAL URL Web App Google Apps Script di antara tanda petik di bawah
+const SHEET_URL='';
+let group='';
+try{group=localStorage.getItem('qq-group')||''}catch(e){}
+function log(status,extra){
+  if(!SHEET_URL)return;
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({group,place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],level:NAME[level]||'Semua Tahap',status,...extra})}).catch(()=>{});
+}
+// KLU ke setiap tempat mengikut tahap (ikut susunan T). "Semua Tahap" guna klu A2.
+const CLUE={
+A1:[
+'هُنَا سَرِيرٌ وَمِرْآةٌ.',
+'أَنْتَ جَائِعٌ؟ كُلْ هُنَا.',
+'هُنَا تِلْفَازٌ وَكُتُبٌ.',
+'هُنَا نَغْسِلُ الْمَلَابِسَ.',
+'هُنَا حَاسُوبٌ وَمُوَظَّفُونَ.',
+'هُنَا مَاءٌ وَصَابُونٌ وَشَامْبُو.',
+'هُنَا زُهُورٌ وَأَشْجَارٌ.',
+'هُنَا نُصَلِّي.'],
+A2:[
+'أَنَامُ هُنَا فِي اللَّيْلِ، وَأَضَعُ مَلَابِسِي فِي الْخِزَانَةِ.',
+'نَأْتِي إِلَى هُنَا لِنَأْكُلَ الطَّعَامَ وَنَشْرَبَ الْمَاءَ.',
+'نَجْلِسُ هُنَا عَلَى الْكَنَبَةِ لِنُشَاهِدَ وَنَقْرَأَ.',
+'إِذَا كَانَتْ مَلَابِسُكَ وَسِخَةً، فَاذْهَبْ إِلَى هَذَا الْمَكَانِ.',
+'اِذْهَبْ إِلَى هُنَا لِتَمْلَأَ الِاسْتِمَارَةَ وَتَطْلُبَ الْمُسَاعَدَةَ.',
+'نَدْخُلُ هَذَا الْمَكَانَ لِنَسْتَحِمَّ وَنَغْسِلَ أَيْدِيَنَا.',
+'فِي هَذَا الْمَكَانِ نَسْقِي الْأَزْهَارَ وَنَرَى الْأَسْمَاكَ.',
+'بَعْدَ الْوُضُوءِ، نَذْهَبُ إِلَى هُنَا لِنُصَلِّيَ.'],
+B1:[
+'بَعْدَ يَوْمٍ طَوِيلٍ وَمُتْعِبٍ، أَعُودُ إِلَى هَذَا الْمَكَانِ لِأَسْتَرِيحَ عَلَى سَرِيرِي.',
+'عِنْدَمَا تَشْعُرُ بِالْجُوعِ، تَوَجَّهْ إِلَى الْمَكَانِ الَّذِي تُقَدَّمُ فِيهِ الْوَجَبَاتُ.',
+'إِذَا أَرَدْتَ أَنْ تُشَاهِدَ بَرْنَامَجًا أَوْ تَقْرَأَ كِتَابًا، فَابْحَثْ عَنِّي.',
+'عِنْدَمَا تَتَّسِخُ ثِيَابُكَ، تَحْمِلُهَا إِلَى الْمَكَانِ الَّذِي تُوجَدُ فِيهِ الْغَسَّالَةُ.',
+'يَتَوَجَّهُ السُّكَّانُ إِلَى هَذَا الْمَكَانِ لِإِنْجَازِ مُعَامَلَاتِهِمْ وَقِرَاءَةِ الْإِعْلَانَاتِ.',
+'قَبْلَ أَنْ تَخْرُجَ مِنْ هَذَا الْمَكَانِ، تَأَكَّدْ مِنْ إِغْلَاقِ الْمَاءِ بَعْدَ الِاسْتِحْمَامِ.',
+'فِي فَصْلِ الرَّبِيعِ، تَتَفَتَّحُ الْأَزْهَارُ هُنَا وَيَسْتَمْتِعُ النَّاسُ بِالْهَوَاءِ الطَّلْقِ.',
+'حِينَمَا تَسْمَعُ الْأَذَانَ، تَوَضَّأْ ثُمَّ تَوَجَّهْ إِلَى الْمَكَانِ الْمُخَصَّصِ لِلْعِبَادَةِ.']};
+// KOD RAHSIA setiap tempat (ikut susunan T). Tukar sebelum hari explorace.
+const CODE=['K7M2','P4X9','T3N8','W6R5','H9C4','M2V7','D8Q3','F5J6'];
+let st=null; // kemajuan pasukan, disimpan dalam telefon
+const save=()=>{try{localStorage.setItem('qq-state',JSON.stringify(st))}catch(e){}};
+// Giliran: pasukan 1 mula di tempat 1, pasukan 2 di tempat 2, dan seterusnya
+const current=()=>(st.num-1+st.step)%T.length;
 
-        const inputArea = document.getElementById('cp-input-area');
-        inputArea.innerHTML = "";
-
-        if (data.jenis === "mcq") {
-            data.pilihan.forEach(p => {
-                const btn = document.createElement('button');
-                btn.className = 'btn-pilihan';
-                btn.innerHTML = p.teks;
-                btn.onclick = () => semakMCQ(p.betul);
-                inputArea.appendChild(btn);
-            });
-        } else if (data.jenis === "teks") {
-            inputArea.innerHTML = `
-                <input type="text" id="jawapan-teks" placeholder="Taip jawapan di sini...">
-                <br>
-                <button class="btn-action" onclick="semakTeks()">Hantar Jawapan</button>
-            `;
-        }
-    }
-
-    function bukaHint() {
-        const data = checkpoints[cpSemasa];
-        document.getElementById('hint-text').innerHTML = data.hint;
-        document.getElementById('hint-area').classList.remove('hidden');
-        
-        // Matikan semua butang input supaya tak tekan berkali-kali
-        document.querySelectorAll('#cp-input-area button, #cp-input-area input').forEach(el => el.disabled = true);
-    }
-
-    function semakMCQ(betul) {
-        const fb = document.getElementById('feedback');
-        if (betul) {
-            fb.innerText = "✅ Tepat sekali!";
-            fb.style.color = "green";
-            bukaHint();
-        } else {
-            fb.innerText = "❌ Salah! Cuba pilih jawapan lain.";
-            fb.style.color = "red";
-        }
-    }
-
-    function semakTeks() {
-        const input = document.getElementById('jawapan-teks').value.trim().toLowerCase();
-        const fb = document.getElementById('feedback');
-        const senaraiBetul = checkpoints[cpSemasa].jawapanBetul;
-
-        if (senaraiBetul.includes(input)) {
-            fb.innerText = "✅ Tepat sekali!";
-            fb.style.color = "green";
-            bukaHint();
-        } else {
-            fb.innerText = "❌ Jawapan kurang tepat. Cuba semak ejaan dan cuba lagi!";
-            fb.style.color = "red";
-        }
-    }
-
-    function keCheckpointSeterusnya() {
-        cpSemasa++;
-        localStorage.setItem('explorace_cp', cpSemasa); // Simpan kemajuan
-        paparCheckpoint();
-    }
-
-    function resetGame() {
-        if (confirm("Anda pasti mahu mula semula dari Checkpoint 1?")) {
-            cpSemasa = 0;
-            localStorage.setItem('explorace_cp', 0);
-            document.getElementById('finish-area').classList.add('hidden');
-            document.getElementById('game-area').classList.remove('hidden');
-            paparCheckpoint();
-        }
-    }
-
-    // Mulakan permainan apabila laman dibuka
-    paparCheckpoint();
+function home(){
+  app.innerHTML='';
+  el('h1','','Qalam Quest');
+  el('div','','Name your team');
+  const name=el('input');name.maxLength=40;name.placeholder='Team name';name.setAttribute('aria-label','Team name');
+  const num=el('input');num.type='number';num.min=1;num.placeholder='Team number';num.setAttribute('aria-label','Team number');num.style.marginTop='10px';
+  el('p','','Choose your level').style.textAlign='center';
+  const l=el('div','list');
+  ['A1','A2','B1',''].forEach(v=>btn(v?NAME[v]:'Semua Tahap',v?'topic':'primary',()=>{
+    const n=parseInt(num.value,10);
+    if(!name.value.trim()){name.focus();return}
+    if(!(n>0)){num.focus();return}
+    st={group:name.value.trim(),num:n,level:v,step:0,score:0,total:0,last:''};save();
+    level=v;group=st.group+' (#'+n+')';here=-1;
+    log('Daftar');
+    checkpoint();
+  },l));
+}
+function checkpoint(){
+  if(st.step>=T.length)return finish();
+  app.innerHTML='';
+  el('h1','','Checkpoint '+(st.step+1)+' / '+T.length);
+  el('div','',group);
+  if(st.last)el('p','fb',st.last).style.textAlign='center';
+  el('p','q',(CLUE[level]||CLUE.A2)[current()]).dir='rtl';
+  const inp=el('input');inp.placeholder='Enter the secret code';inp.autocomplete='off';inp.setAttribute('aria-label',inp.placeholder);inp.dir='auto';
+  const l=el('div','list'),fb=el('div','fb');fb.setAttribute('aria-live','polite');
+  const go=()=>{
+    const k=current();
+    if(inp.value.replace(/\s/g,'').toUpperCase()===CODE[k].toUpperCase())start(k);
+    else{fb.style.color='var(--no)';fb.textContent='Wrong code. Check the clue and try again.'}
+  };
+  inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  btn('Get questions','primary',go,l);
+  homeButton();
+  scrollTo(0,0);
+}
+function start(k){
+  here=k;i=0;score=0;
+  set=pick(T[k]).map(q=>({q,topic:T[k][0]}));
+  log('Mula');
+  show();
+}
+function show(){
+  const {q:[lv,text,opts,img,note],topic}=set[i];
+  app.innerHTML='';
+  const bar=el('i','',null,el('div','bar'));bar.style.width=i/set.length*100+'%';
+  const m=el('div','meta');
+  el('span','badge',lv?NAME[lv]:'Tiada tahap',m);
+  el('span','',topic,m).dir='rtl';
+  el('span','',(i+1)+' / '+set.length,m);
+  if(img){
+    const box=el('div','img-placeholder');
+    el('span','','Gambar diperlukan: '+note+' (images/'+img+')',box);
+    const pic=new Image();pic.alt='Gambar soalan';
+    pic.onload=()=>box.replaceChildren(pic);
+    pic.src='images/'+img;
+  }
+  el('p','q',text).dir=dir(text);
+  const l=el('div','list'),fb=el('div','fb');fb.setAttribute('aria-live','polite');
+  mix(opts).forEach(o=>{
+    const b=btn(o,'opt',()=>{
+      const good=o===opts[0];if(good)score++;
+      [...l.children].forEach(c=>{c.disabled=true;if(c.dataset.v===opts[0]){c.classList.add('ok');c.textContent='✓ '+c.dataset.v}});
+      if(!good){b.classList.add('no');b.textContent='✗ '+o}
+      fb.style.color=good?'var(--ok)':'var(--no)';
+      fb.textContent=good?'Betul!':'Salah. Jawapan sebenar: ';
+      if(!good)el('bdi','',opts[0],fb);
+      bar.style.width=(i+1)/set.length*100+'%';
+      const nx=btn(i+1<set.length?'Soalan seterusnya':'Lihat keputusan','primary',()=>{++i<set.length?show():end()});
+      nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest'});
+    },l);
+    b.dir=dir(o);b.dataset.v=o;
+  });
+  scrollTo(0,0);
+}
+function end(){
+  log('Selesai',{score,total:set.length});
+  st.step++;st.score+=score;st.total+=set.length;
+  st.last='Well done! You scored '+score+' / '+set.length+'.';
+  save();
+  if(st.step>=T.length)log('Tamat',{score:st.score,total:st.total});
+  checkpoint();
+}
+async function dashboard(box){
+  box.innerHTML='';
+  el('h1','','Dashboard',box);
+  if(!SHEET_URL){el('p','','Dashboard belum disambungkan.',box);return}
+  const msg=el('p','','Loading...',box);
+  try{
+    const rows=await (await fetch(SHEET_URL)).json();
+    const pct=r=>Math.round(r.score/r.total*100);
+    rows.sort((a,b)=>pct(b)-pct(a)||a.time-b.time);
+    msg.textContent=rows.length?'':'Belum ada keputusan. Tekan Refresh.';
+    const t=el('table','',null,box);
+    const row=(cells,tag)=>{const tr=el('tr','',null,t);cells.forEach(c=>el(tag,'',c,tr));return tr};
+    if(rows.length)row(['#','Team','Level','Score'],'th');
+    rows.forEach((r,n)=>{const tr=row([n+1,r.group,r.level,r.score+'/'+r.total+' ('+pct(r)+'%)'],'td');if(r.group===group)tr.className='me'});
+  }catch(e){msg.textContent='Dashboard tidak dapat dimuatkan. Semak internet dan tekan Refresh.'}
+}
+// Tekan dua kali supaya tidak terpadam secara tidak sengaja
+function homeButton(){
+  let sure=false;
+  const b=btn('Homepage (daftar pasukan baru)','link',()=>{
+    if(!sure){sure=true;b.textContent='Tekan sekali lagi: kemajuan pasukan ini akan dipadam';return}
+    st=null;save();home();
+  });
+}
+function finish(){
+  app.innerHTML='';
+  el('h1','','Quest complete!');
+  el('div','',group);
+  el('div','score',st.score+' / '+st.total);
+  const board=el('div','');
+  const refresh=()=>dashboard(board);
+  btn('Refresh dashboard','primary',refresh);
+  refresh();
+  homeButton();
+}
+try{st=JSON.parse(localStorage.getItem('qq-state'))}catch(e){}
+if(st){level=st.level;group=st.group+' (#'+st.num+')';checkpoint()}else home();
 </script>
-
 </body>
 </html>
