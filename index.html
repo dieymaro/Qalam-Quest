@@ -338,6 +338,40 @@ tr.me td{
   25%{transform:translateX(-5px)}
   75%{transform:translateX(5px)}
 }
+  .steps{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  margin:14px 0 18px;
+  flex-wrap:wrap;
+}
+.step{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:.82rem;
+  font-weight:700;
+  border:2px solid var(--line);
+  background:#fff;
+  color:#7a9398;
+  transition:all .25s ease;
+}
+.step.done{
+  background:var(--teal);
+  border-color:var(--teal);
+  color:#fff;
+}
+.step.now{
+  background:var(--gold-soft,#fef3c7);
+  border-color:var(--gold,#f59e0b);
+  color:#92400e;
+  transform:scale(1.18);
+  box-shadow:0 0 0 4px rgba(245,158,11,.22);
+}
 </style>
 </head>
 <body>
@@ -478,6 +512,11 @@ function checkpoint(){
   app.innerHTML='';
   el('h1','','Checkpoint '+(st.step+1)+' / '+T.length);
   el('div','',group);
+  const dots=el('div','steps');
+  for(let d=0;d<T.length;d++){
+    const cls=d<st.step?'step done':d===st.step?'step now':'step';
+    el('span',cls,d<st.step?'✓':d+1,dots);
+  }
   if(st.last)el('p','fb',st.last).style.textAlign='center';
   el('p','q',(CLUE[level]||CLUE.A2)[current()]).dir='rtl';
   const inp=el('input');inp.placeholder='Enter the secret code';inp.autocomplete='off';inp.setAttribute('aria-label',inp.placeholder);inp.dir='auto';
