@@ -171,6 +171,9 @@ tr.me td{
   font-weight:700;
   color:#78350f;
 }
+.langs{display:flex;gap:10px;margin-bottom:14px}
+.langs button{min-height:44px;padding:6px 10px}
+th,td{text-align:start!important}
 
 .list{display:grid;gap:12px;margin-top:18px}
 
@@ -381,50 +384,58 @@ const T=[
 ["A1",P,["سَرِيرٌ","كُرْسِيٌّ","خِزَانَةٌ","مِرْآةٌ"],"katil.png","Katil"],
 ["A1","أَنْظُرُ إِلَى وَجْهِي فِي ______.",["الْمِرْآةُ","الْمِكْوَاةُ","الْمِرْوَحَةُ","السَّلَّةُ"]],
 ["A2","لَمْ نَشْرَبِ الشَّايَ فِي الْمَكْتَبِ هَذَا الصَّبَاحَ لِأَنَّ ______ الْكَهْرَبَائِيَّةَ لَا تَعْمَلُ.",["الْغَلَّايَةَ","السَّلَّةَ","الْمَكِينَةَ","السَّيَّارَةَ"]],
+["A2","لَمْ أَدْرُسْ فِي غُرْفَتِي لَيْلًا لِأَنَّ ______ الْمَكْتَبِ لَا يَعْمَلُ.",["مِصْبَاحَ","وِسَادَةَ","مِرْآةَ","سَتَائِرَ"]],
 ["B1","عِنْدَمَا تَنْتَهِي مِنْ تَنَاوُلِ طَعَامِكَ فِي الْحَدِيقَةِ الْعَامَّةِ، يَجِبُ أَنْ تَضَعَ الْأَكْيَاسَ وَالْعُلَبَ الْفَارِغَةَ فِي ______ لِلْحِفَاظِ عَلَى نَظَافَةِ الْمَكَانِ.",["السَّلَّة","الْخِزَانَة","السَّرِير","الْمَكْتَب"]],
-["",'Which sentence means "I sit on my chair while studying"?',["أَنَا أَجْلِسُ عَلَى الْكُرْسِيِّ عِنْدَمَا أَدْرُسُ","أَنَا أَنَامُ عَلَى سَرِيرِي","أَنَا أَضَعُ مَلَابِسِي فِي الْخِزَانَةِ","أَنَا أَنْظُرُ إِلَى الْمِرْآةِ قَبْلَ أَنْ أَخْرُجَ"]]]],
+["B1","اضْطُرِرْتُ إِلَى تَأْجِيلِ اجْتِمَاعِي عَبْرَ الْإِنْتَرْنِتِ بِسَبَبِ ______ الَّتِي تَسَبَّبَتْ فِي قَطْعِ التَّيَّارِ الْكَهْرَبَائِيِّ عَنْ غُرْفَتِي بِالْكَامِلِ.",["الْمَاسَاتِ الْكَهْرَبَائِيَّةِ","الْأَعْطَالِ الْمِيكَانِيكِيَّةِ","التَّسَرُّبَاتِ الْمَائِيَّةِ","التَّحَوُّلَاتِ الْمُنَاخِيَّةِ"]]]],
 ["الْمَطْعَمُ",[
 ["A1",P,["مِغْسَلَة","طَاوِلَة","مِلْعَقَة","مَشْرُوب"],"sinki.png","Sinki"],
 ["A1","أَنَا جَائِعٌ، أُرِيدُ أَنْ آكُلَ ______.",["الْأَرُزَّ بِالدَّجَاجِ","الْعَصِيرَ","الْقَهْوَةَ","السُّكَّرَ"]],
 ["A2","نَضَعُ ______ عَلَى الطَّاوِلَةِ قَبْلَ الْأَكْلِ.",["أَدَوَاتِ الطَّعَامِ","الْمَلَابِسَ النَّظِيفَةَ","الْمَشْرُوبَاتِ","الْأَشْجَارَ"]],
+["A2","نَأْكُلُ الشُّورْبَةَ بِـ ______.",["الْمِلْعَقَةِ","السِّكِّينِ","الشَّوْكَةِ","الْكُوبِ"]],
 ["B1","بَعْدَ الِانْتِهَاءِ مِنْ تَنَاوُلِ الْوَجْبَةِ فِي الْمَطْعَمِ، تَوَجَّهَ الزَّبُونُ إِلَى ______ لِطَلَبِ الْفَاتُورَةِ وَدَفْعِ الْمَبْلَغِ الْمَطْلُوبِ.",["صُنْدُوقِ الدَّفْعِ","مَدْخَلِ الْمَبْنَى","قَاعَةِ الِانْتِظَارِ","مَوْقِفِ السَّيَّارَاتِ"]],
-["","Which statement is supported by the cafeteria vocabulary?",["أَشْرَبُ الْمَاءَ بَعْدَ الْأَكْلِ","أَضَعُ الْكُتُبَ فِي الْمِغْسَلَةِ","أَلْبَسُ الْمِكْوَاةَ","أَنَامُ عَلَى السَّرِيرِ بَعْدَ الْأَكْلِ"]]]],
+["B1","نَظَرًا لِازْدِحَامِ الْمَطْعَمِ فِي عُطْلَةِ نِهَايَةِ الْأُسْبُوعِ، يُفَضَّلُ إِجْرَاءُ ______ قَبْلَ الْوُصُولِ لِضَمَانِ الْحُصُولِ عَلَى طَاوِلَةٍ.",["حَجْزٍ مُسْبَقٍ","تَحْقِيقٍ فَوْرِيٍّ","تَقْرِيرٍ مُفَصَّلٍ","عَقْدٍ رَسْمِيٍّ"]]]],
 ["غُرْفَةُ التِّلْفَازِ وَالْقِرَاءَةِ",[
 ["A1",P,["كَنَبَةٌ","رَفُّ الْكُتُبِ","تِلْفَازٌ","كِتَابٌ"],"sofa.png","Sofa"],
 ["A1","أَسْمَعُ الْمُوسِيقَى بِـ ______.",["مُكَبِّرِ الصَّوْتِ","مُكَيِّفِ الْهَوَاءِ","طَاوِلَةِ الْقَهْوَةِ","كَنَبَةٍ"]],
 ["A2","نَجْلِسُ فِي غُرْفَةِ الْجُلُوسِ وَنَضَعُ الْفَنَاجِينَ وَالْحَلْوَى عَلَى ______ أَمَامَ الْأَرِيكَةِ.",["طَاوِلَةِ الْقَهْوَةِ","الدُّولَابِ","الْكَنَبَةِ","رُفُوفِ الْكُتُبِ"]],
+["A2","نَسْتَخْدِمُ ______ لِتَغْيِيرِ الْقَنَاةِ أَوْ رَفْعِ الصَّوْتِ أَثْنَاءَ مُشَاهَدَةِ التِّلْفَازِ.",["جِهَازَ التَّحَكُّمِ","الثَّلَّاجَةَ","الْمِكْوَاةَ","السَّجَّادَةَ"]],
 ["B1","بِسَبَبِ ارْتِفَاعِ دَرَجَةِ الْحَرَارَةِ بِشَكْلٍ كَبِيرٍ فِي فَصْلِ الصَّيْفِ، أَصْبَحَ مِنَ الصَّعْبِ الْعَمَلُ فِي الْمَكْتَبِ دُونَ تَشْغِيلِ ______ لِتَبْرِيدِ الْغُرْفَةِ.",["مُكَيِّفِ الْهَوَاءِ","التِّلْفَازِ","السَّمَّاعَةِ","الْغَلَّايَةِ"]],
-["",'Which sentence means "I sit on the sofa to relax"?',["أَجْلِسُ عَلَى الْكَنَبَةِ لِأَسْتَرِيحَ","الْكِتَابُ عَلَى رَفِّ الْكُتُبِ","أُشَاهِدُ التِّلْفَازَ مَعَ صَدِيقِي","أَضَعُ الْهَاتِفَ عَلَى طَاوِلَةِ الْقَهْوَةِ"]]]],
+["B1","بِسَبَبِ انْخِفَاضِ دَرَجَةِ الْحَرَارَةِ وَهُطُولِ الْأَمْطَارِ فِي فَصْلِ الشِّتَاءِ، نَحْتَاجُ إِلَى تَشْغِيلِ ______ فِي غُرْفَةِ الْجُلُوسِ لِتَدْفِئَةِ الْمَكَانِ.",["الْمِدْفَأَةِ","الْمِرْوَحَةِ","الْمِكْنَسَةِ","الْغَسَّالَةِ"]]]],
 ["الْمَغْسَلَةُ",[
 ["A1",P,["غَسَّالَة","دَلْوٌ","سَلَّةُ الْمَلَابِسِ","مَقْعَدٌ"],"mesin-basuh.png","Mesin basuh"],
 ["A1","نُعَلِّقُ الْمَلَابِسَ الْمُبَلَّلَةَ عَلَى ______.",["مُجَفِّفِ الْمَلَابِسِ","غَسَّالَةٍ","مُنَعِّمِ الْمَلَابِسِ","دَلْوٍ"]],
 ["A2","أَمْلَأُ ______ بِالْمَاءِ وَالصَّابُونِ قَبْلَ أَنْ أُنَظِّفَ أَرْضِيَّةَ الْمَطْبَخِ.",["الدَّلْوَ","مُجَفِّفَ الْمَلَابِسِ","الْغَسَّالَةَ","الْمَقْعَدَ"]],
+["A2","أَسْتَخْدِمُ ______ لِتَنْظِيفِ الْغُبَارِ عَنِ السَّجَّادَةِ فِي غُرْفَةِ الْجُلُوسِ.",["الْمِكْنَسَةَ الْكَهْرَبَائِيَّةَ","الْمِلْعَقَةَ","الْوِسَادَةَ","الثَّلَّاجَةَ"]],
 ["B1","بِسَبَبِ اسْتِمْرَارِ هُطُولِ الْأَمْطَارِ طَوَالَ الْأُسْبُوعِ، تَعَذَّرَ عَلَيْنَا نَشْرُ الْغَسِيلِ فِي الْخَارِجِ، فَاضْطَرَرْنَا إِلَى اسْتِخْدَامِ ______ الْكَهْرَبَائِيِّ لِتَجْفِيفِ الثِّيَابِ بِسُرْعَةٍ.",["مُجَفِّفِ الْمَلَابِسِ","الْغَسَّالَةِ","سَلَّةِ الْمَلَابِسِ","مُنَعِّمِ الْمَلَابِسِ"]],
-["","Where do you put dirty clothes?",["سَلَّةُ الْمَلَابِسِ","مَقْعَدٌ","مُنَظِّفُ الْمَلَابِسِ","مُجَفِّفُ الْمَلَابِسِ"]]]],
+["B1","بَعْدَ انْتِهَاءِ دَوْرَةِ الْغَسِيلِ وَتَجْفِيفِ الْقُمْصَانِ، بَدَتِ الْمَلَابِسُ مُجَعَّدَةً جِدًّا، فَاضْطُرِرْتُ إِلَى اسْتِخْدَامِ ______ الْكَهْرَبَائِيَّةِ لِكَيِّهَا قَبْلَ الذَّهَابِ إِلَى الْعَمَلِ.",["الْمِكْوَاةِ","الْمِكْنَسَةِ","مُنَظِّفِ الْمَلَابِسِ","الْمِدْفَأَةِ"]]]],
 ["مَكْتَبُ الْمَحَلَّةِ",[
 ["A1",P,["لَوْحَةُ الْإِعْلَانَاتِ","جِهَازُ الطِّبَاعَةِ","مِنْضَدَةُ الْخِدْمَةِ","كَنَبَةٌ"],"papan-kenyataan.png","Papan kenyataan"],
 ["A1","أَعْمَلُ عَلَى ______ فِي الْمَكْتَبِ.",["الْحَاسُوبِ الْمَكْتَبِيِّ","جِهَازِ النَّسْخِ وَالطِّبَاعَةِ","الْمَكْتَبِ الْإِدَارِيِّ","مِنْضَدَةِ الْخِدْمَةِ"]],
 ["A2","أَمْلَأُ ______ بِاسْمِي وَعُنْوَانِي قَبْلَ أَنْ أُسَجِّلَ فِي النَّادِي الرِّيَاضِيِّ.",["الِاسْتِمَارَةَ","الْحَقِيبَةَ","الْوِسَادَةَ","الْمِظَلَّةَ"]],
+["A2","أُقَدِّمُ ______ عِنْدَ بَابِ الْمَطَارِ قَبْلَ أَنْ أَدْخُلَ إِلَى الطَّائِرَةِ.",["التَّذْكِرَةَ","الْمِلْعَقَةَ","الْوِسَادَةَ","السَّجَّادَةَ"]],
 ["B1","عِنْدَ مُغَادَرَةِ الْمَبْنَى فِي نِهَايَةِ الدَّوَامِ، يُطْلَبُ مِنَ الْمُوَظَّفِينَ إِعَادَةُ مَفَاتِيحِ الْمَكَاتِبِ وَوَضْعُهَا فِي ______ الْمُخَصَّصِ لِذَلِكَ لِضَمَانِ عَدَمِ ضَيَاعِهَا.",["صُنْدُوقِ الْمَفَاتِيحِ","مَوْقِفِ السَّيَّارَاتِ","قَاعَةِ الِاجْتِمَاعَاتِ","سَلَّةِ الْمُهْمَلَاتِ"]],
-["",'Which sentence means "I go to the service counter to ask for assistance"?',["أَذْهَبُ إِلَى مِنْضَدَةِ الْخِدْمَةِ لِطَلَبِ الْمُسَاعَدَةِ","أَمْلَأُ الِاسْتِمَارَةَ وَأُقَدِّمُهَا إِلَى الْمَكْتَبِ","أَجْلِسُ عَلَى الْكَنَبَةِ وَأَنْتَظِرُ دَوْرِي","أَحْفَظُ الْمِفْتَاحَ فِي خِزَانَةِ الْمَفَاتِيحِ"]]]],
+["B1","قَبْلَ بِدَايَةِ الِاجْتِمَاعِ الشَّهْرِيِّ، يَقُومُ الْمُدِيرُ بِإِرْسَالِ ______ إِلَى جَمِيعِ الْمُوَظَّفِينَ لِلِاطِّلَاعِ عَلَى الْمَوْضُوعَاتِ الَّتِي سَتَتِمُّ مُنَاقَشَتُهَا.",["جَدْوَلِ الْأَعْمَالِ","عَقْدِ الْإِيجَارِ","تَذْكِرَةِ السَّفَرِ","رَصِيدِ الْحِسَابِ"]]]],
 ["الْحَمَّامُ",[
 ["A1",P,["صَابُونٌ","مِرْآةٌ","شَامْبُو","مِرْحَاضٌ"],"sabun.png","Sabun"],
 ["A1","أَغْسِلُ يَدَيَّ بِالْمَاءِ وَالصَّابُونِ فِي ______.",["الْحَمَّامِ","الْحَدِيقَةِ","الْمَطْبَخِ","الْمَسْجِدِ"]],
 ["A2","بَعْدَ اسْتِخْدَامِ الْمِرْحَاضِ، أَضْغَطُ عَلَى ______ لِتَنْظِيفِهِ بِالْمَاءِ.",["زِرِّ التَّصْرِيفِ","جَرَسِ الْبَابِ","مِفْتَاحِ السَّيَّارَةِ","شَاشَةِ الْهَاتِفِ"]],
+["A2","بَعْدَ الِاسْتِحْمَامِ، أَسْتَخْدِمُ ______ لِتَجْفِيفِ جِسْمِي وَشَعْرِي.",["الْمِنْشَفَةَ","الْمِلْعَقَةَ","الْوِسَادَةَ","السِّكِّينَ"]],
 ["B1","بِسَبَبِ وُجُودِ عُطْلٍ فِي أَنَابِيبِ الْمِيَاهِ وَإِجْرَاءِ أَعْمَالِ الصِّيَانَةِ الطَّارِئَةِ، تَمَّ إِغْلَاقُ ______ فِي الطَّابَقِ الثَّانِي مُؤَقَّتًا، وَيُرْجَى مِنَ الزُّوَّارِ اسْتِخْدَامُ الْمَرَافِقِ الْمَوْجُودَةِ فِي الطَّابَقِ الْأَرْضِيِّ.",["دَوْرَاتِ الْمِيَاهِ","قَاعَاتِ الْمُحَاضَرَاتِ","مَخَارِجِ الطَّوَارِئِ","مَصَاعِدِ الْمَبْنَى"]],
-["","What do you use to wash your hair?",["شَامْبُو","سِيفُونُ الْحَمَّامِ","مِرْآةٌ","مِرْحَاضٌ"]]]],
+["B1","نَظَرًا لِانْسِدَادِ ______ فِي حَمَّامِ الطَّابَقِ الْأَوَّلِ، تَعَذَّرَ تَصْرِيفُ الْمِيَاهِ بِشَكْلٍ طَبِيعِيٍّ، مِمَّا اسْتَدْعَى اسْتِدْعَاءَ السَّبَّاكِ لِإِصْلَاحِهَا عَلَى الْفَوْرِ.",["الْمَصَارِفِ","النَّوَافِذِ","الْمَصَابِيحِ","السَّتَائِرِ"]]]],
 ["الْحَدِيقَةُ / سَاحَةُ الْمَحَلَّةِ",[
 ["A1",P,["عَرِيشَةٌ","زُهُورٌ","حَوْضُ الْأَسْمَاكِ","مَصَابِيحُ الْحَدِيقَةِ"],"gazebo.png","Gazebo / wakaf"],
 ["A1","أَسْقِي الْأَزْهَارَ وَالْأَشْجَارَ فِي ______.",["الْحَدِيقَةِ","الْمَلْعَبِ","الْمَحَلِّ التِّجَارِيِّ","السُّوقِ"]],
 ["A2","يَزْرَعُ جَدِّي ______ فِي حَدِيقَةِ الْمَنْزِلِ، مِثْلَ التُّفَّاحِ وَالْبُرْتُقَالِ.",["الْأَشْجَارَ الْمُثْمِرَةَ","الْأَزْهَارَ الصَّغِيرَةَ","الْحَشَائِشَ الْجَافَّةَ","الْخُضْرَوَاتِ الْوَرَقِيَّةَ"]],
+["A2","يَسْقِي جَدِّي ______ فِي الْحَدِيقَةِ كُلَّ صَبَاحٍ لِتَكُونَ جَمِيلَةً وَمُلَوَّنَةً.",["الْأَزْهَارَ","الْأَحْذِيَةَ","الدَّفَاتِرَ","الْمَفَاتِيحَ"]],
 ["B1","مَعَ بِدَايَةِ فَصْلِ الرَّبِيعِ، قَرَّرَ أَبِي تَجْهِيزَ حَدِيقَةِ الْمَنْزِلِ لِلزِّرَاعَةِ، فَذَهَبَ إِلَى الْمَتْجَرِ لِشِرَاءِ بَعْضِ ______ مِثْلَ الْمِجْرَفَةِ وَمِقَصِّ التَّقْلِيمِ وَمَرَشِّ الْمَاءِ.",["أَدَوَاتِ الْبَسْتَنَةِ","أَدَوَاتِ السِّبَاكَةِ","أَدَوَاتِ الْخِيَاطَةِ","أَدَوَاتِ الطِّبَاعَةِ"]],
-["","Where does the fish swim?",["فِي الْحَوْضِ","فَوْقَ الْأَشْجَارِ","فِي الْعَرِيشَةِ","فِي الْحَدِيقَةِ"]]]],
+["B1","لِكَيْ تَنْمُوَ النَّبَاتَاتُ فِي حَدِيقَةِ الْمَنْزِلِ بِشَكْلٍ صِحِّيٍّ وَسَرِيعٍ، يَقُومُ أَبِي بِإِضَافَةِ ______ الطَّبِيعِيِّ إِلَى التُّرْبَةِ قَبْلَ زِرَاعَةِ الْبُذُورِ.",["السَّمَادِ","الصَّابُونِ","الزُّجَاجِ","الْوَرَقِ"]]]],
 ["الْمُصَلَّى",[
 ["A1",P,["مُصْحَفٌ","سُبْحَةٌ","مِيكْرُوفُون","إِزَارٌ"],"mushaf.png","Mushaf di atas rehal"],
 ["A1","أَنْظُرُ إِلَى ______ قَبْلَ الصَّلَاةِ.",["سَاعَةِ الْأَذَانِ","طَاوِلَةِ الطَّعَامِ","حَقِيبَةِ الْمَدْرَسَةِ","سَرِيرِ النَّوْمِ"]],
 ["A2","بَعْدَ أَنْ أَتَوَضَّأَ، أَفْرُشُ ______ عَلَى الْأَرْضِ نَحْوَ الْقِبْلَةِ لِأُصَلِّيَ الظُّهْرَ.",["سَجَّادَةَ الصَّلَاةِ","مِفْرَشَ الطَّاوِلَةِ","سِتَارَةَ النَّافِذَةِ","غِطَاءَ السَّرِيرِ"]],
+["A2","عِنْدَمَا أَسْمَعُ ______ فِي الصَّبَاحِ، أَسْتَيْقِظُ مِنْ نَوْمِي لِأُصَلِّيَ الْفَجْرَ.",["الْأَذَانَ","الطَّعَامَ","الْحَقِيبَةَ","السَّيَّارَةَ"]],
 ["B1","عِنْدَمَا وَصَلَ الْمُسَافِرُ إِلَى الْمَسْجِدِ قَبْلَ إِقَامَةِ صَلَاةِ الْجَمَاعَةِ بِدَقَائِقَ، سَأَلَ أَحَدَ الْحَاضِرِينَ عَنْ مَوْقِعِ ______ لِكَيْ يَتَوَضَّأَ بِسُرْعَةٍ قَبْلَ أَنْ يَبْدَأَ الْإِمَامُ الصَّلَاةَ.",["مَكَانِ الْوُضُوءِ","سَجَّادَةِ الصَّلَاةِ","مُصْحَفٍ","إِزَارٍ"]],
-["","What is إِزَارٌ in the vocabulary of the Musalla?",["Kain Pelikat","Prayer Mat","Microphone","Prayer Beads"]]]]
+["B1","يَحْرِصُ الْمُصَلُّونَ عِنْدَ دُخُولِهِمْ إِلَى الْمَسْجِدِ عَلَى خَلْعِ أَحْذِيَتِهِمْ وَوَضْعِهَا فِي ______ الْمُخَصَّصِ لِذَلِكَ عِنْدَ الْمَدْخَلِ حِفَاظًا عَلَى نَظَافَةِ الْمَكَانِ.",["الرَّفِّ","الْمِحْرَابِ","الْمِنْبَرِ","الْمِئْذَنَةِ"]]]]
 ];
 
 const app=document.getElementById('app');
@@ -432,6 +443,20 @@ let set=[],i=0,score=0,last=null;
 const dir=s=>/^[A-Za-z]/.test(s)?'ltr':'rtl';
 const mix=a=>{a=[...a];for(let n=a.length-1;n>0;n--){const r=Math.random()*(n+1)|0;[a[n],a[r]]=[a[r],a[n]]}return a};
 function el(tag,cls,text,parent=app){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;parent.appendChild(e);return e}
+// Bahasa antara muka: 'en' atau 'ar'
+let lang='en';
+try{lang=localStorage.getItem('qq-lang')||'en'}catch(e){}
+const AR={
+'Name your team':'اُكْتُبِ اسْمَ فَرِيقِكَ','Team name':'اِسْمُ الْفَرِيقِ','Team number':'رَقْمُ الْفَرِيقِ','Choose your level':'اِخْتَرْ مُسْتَوَاكَ',
+'Beginner':'مُبْتَدِئٌ','Intermediate':'مُتَوَسِّطٌ','Upper Intermediate':'فَوْقَ الْمُتَوَسِّطِ','All Levels':'كُلُّ الْمُسْتَوَيَاتِ','No level':'بِدُونِ مُسْتَوًى',
+'Checkpoint':'الْمَحَطَّةُ','Enter the secret code':'أَدْخِلِ الرَّمْزَ السِّرِّيَّ','Wrong code. Check the clue and try again.':'الرَّمْزُ خَطَأٌ. اِقْرَأِ التَّلْمِيحَ وَحَاوِلْ مَرَّةً أُخْرَى.','Get questions':'اُحْصُلْ عَلَى الْأَسْئِلَةِ',
+'Correct!':'صَحِيحٌ!','Wrong. The correct answer: ':'خَطَأٌ. الْإِجَابَةُ الصَّحِيحَةُ: ','Next question':'السُّؤَالُ التَّالِي','See result':'اُنْظُرِ النَّتِيجَةَ',
+'Well done! Your score:':'أَحْسَنْتَ! نَتِيجَتُكَ:','Quest complete!':'اِنْتَهَتِ الْمُغَامَرَةُ!','Total time: ':'الْوَقْتُ الْكُلِّيُّ: ',
+'Dashboard':'لَوْحَةُ النَّتَائِجِ','Dashboard is not connected.':'لَوْحَةُ النَّتَائِجِ غَيْرُ مُتَّصِلَةٍ.','Loading...':'جَارِي التَّحْمِيلِ...','No results yet. Tap Refresh.':'لَا تُوجَدُ نَتَائِجُ بَعْدُ.',
+'Team':'الْفَرِيقُ','Level':'الْمُسْتَوَى','Score':'النَّتِيجَةُ','Time':'الْوَقْتُ','Could not load. Check your internet and tap Refresh.':'تَعَذَّرَ التَّحْمِيلُ. تَأَكَّدْ مِنَ الْإِنْتَرْنِتِ.','Refresh dashboard':'تَحْدِيثُ النَّتَائِجِ',
+'Homepage (admin only)':'الصَّفْحَةُ الرَّئِيسِيَّةُ (لِلْمُشْرِفِ فَقَطْ)','Admin PIN':'رَمْزُ الْمُشْرِفِ','Wrong PIN':'الرَّمْزُ خَطَأٌ','Delete progress and register again':'اِمْسَحِ التَّقَدُّمَ وَسَجِّلْ مِنْ جَدِيدٍ'};
+const L=x=>lang==='ar'&&AR[x]||x;
+const setDir=()=>{app.dir=lang==='ar'?'rtl':'ltr';document.documentElement&&(document.documentElement.lang=lang)};
 function btn(text,cls,fn,parent){const b=el('button',cls,text,parent);b.onclick=fn;return b}
 
 let level='';
@@ -447,9 +472,9 @@ let group='';
 try{group=localStorage.getItem('qq-group')||''}catch(e){}
 function log(status,extra){
   if(!SHEET_URL)return;
-  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({group,place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],level:NAME[level]||'Semua Tahap',status,...extra})}).catch(()=>{});
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({group,place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],level:NAME[level]||'All Levels',status,...extra})}).catch(()=>{});
 }
-// KLU ke setiap tempat mengikut tahap (ikut susunan T). "Semua Tahap" guna klu A2.
+// KLU ke setiap tempat mengikut tahap (ikut susunan T). "All Levels" guna klu A2.
 const CLUE={
 A1:[
 'هُنَا سَرِيرٌ وَمِرْآةٌ.',
@@ -488,16 +513,22 @@ const current=()=>(st.num-1+st.step)%T.length;
 function home(){
   app.innerHTML='';
   el('h1','','Qalam Quest');
-  el('div','','Name your team');
-  const name=el('input');name.maxLength=40;name.placeholder='Team name';name.setAttribute('aria-label','Team name');
-  const num=el('input');num.type='number';num.min=1;num.placeholder='Team number';num.setAttribute('aria-label','Team number');num.style.marginTop='10px';
-  el('p','','Choose your level').style.textAlign='center';
+  setDir();
+  const bahasa=el('div','langs');
+  [['en','English'],['ar','العربية']].forEach(([c,n])=>btn(n,c===lang?'primary':'',()=>{
+    const a=name.value,b=num.value;lang=c;try{localStorage.setItem('qq-lang',c)}catch(e){}
+    home();const f=app.children;[...f].filter(x=>x.tagName==='INPUT').forEach((x,k)=>x.value=k?b:a);
+  },bahasa));
+  el('p','',L('Name your team')).style.textAlign='center';
+  const name=el('input');name.maxLength=40;name.placeholder=L('Team name');name.setAttribute('aria-label',name.placeholder);
+  const num=el('input');num.type='number';num.min=1;num.placeholder=L('Team number');num.setAttribute('aria-label',num.placeholder);num.style.marginTop='10px';
+  el('p','',L('Choose your level')).style.textAlign='center';
   const l=el('div','list');
-  ['A1','A2','B1',''].forEach(v=>btn(v?NAME[v]:'Semua Tahap',v?'topic':'primary',()=>{
+  ['A1','A2','B1',''].forEach(v=>btn(L(v?NAME[v]:'All Levels'),v?'topic':'primary',()=>{
     const n=parseInt(num.value,10);
     if(!name.value.trim()){name.focus();return}
     if(!(n>0)){num.focus();return}
-    st={group:name.value.trim(),num:n,level:v,step:0,score:0,total:0,last:''};save();
+    st={group:name.value.trim(),num:n,level:v,step:0,score:0,total:0,last:'',t0:Date.now()};save();
     level=v;group=st.group+' (#'+n+')';here=-1;
     log('Daftar');
     checkpoint();
@@ -505,40 +536,43 @@ function home(){
 }
 function checkpoint(){
   if(st.step>=T.length)return finish();
-  app.innerHTML='';
-  el('h1','','Checkpoint '+(st.step+1)+' / '+T.length);
+  if(st.quiz)return start(st.quiz.k);
+  app.innerHTML='';setDir();
+  el('h1','',L('Checkpoint')+' '+(st.step+1)+' / '+T.length);
   el('div','',group);
   const dots=el('div','steps');
   for(let d=0;d<T.length;d++){
     const cls=d<st.step?'step done':d===st.step?'step now':'step';
     el('span',cls,d<st.step?'✓':d+1,dots);
   }
-  if(st.last)el('p','fb',st.last).style.textAlign='center';
+  if(st.last&&st.last.n)el('p','fb',L('Well done! Your score:')+' '+st.last.score+' / '+st.last.n).style.textAlign='center';
   el('p','q',(CLUE[level]||CLUE.A2)[current()]).dir='rtl';
-  const inp=el('input');inp.placeholder='Enter the secret code';inp.autocomplete='off';inp.setAttribute('aria-label',inp.placeholder);inp.dir='auto';
+  const inp=el('input');inp.placeholder=L('Enter the secret code');inp.autocomplete='off';inp.setAttribute('aria-label',inp.placeholder);inp.dir='auto';
   const l=el('div','list'),fb=el('div','fb');fb.setAttribute('aria-live','polite');
   const go=()=>{
     const k=current();
     if(inp.value.replace(/\s/g,'').toUpperCase()===CODE[k].toUpperCase())start(k);
-    else{fb.style.color='var(--no)';fb.textContent='Wrong code. Check the clue and try again.'}
+    else{fb.style.color='var(--no)';fb.textContent=L('Wrong code. Check the clue and try again.')}
   };
   inp.onkeydown=e=>{if(e.key==='Enter')go()};
-  btn('Get questions','primary',go,l);
+  btn(L('Get questions'),'primary',go,l);
   homeButton();
   scrollTo(0,0);
 }
 function start(k){
-  here=k;i=0;score=0;
+  here=k;
+  const r=st.quiz&&st.quiz.k===k?st.quiz:null;
+  i=r?r.i:0;score=r?r.score:0;st.quiz={k,i,score};save();
   set=pick(T[k]).map(q=>({q,topic:T[k][0]}));
-  log('Mula');
-  show();
+  if(!r)log('Mula');
+  if(i>=set.length)end();else show();
 }
 function show(){
   const {q:[lv,text,opts,img,note],topic}=set[i];
-  app.innerHTML='';
+  app.innerHTML='';setDir();
   const bar=el('i','',null,el('div','bar'));bar.style.width=i/set.length*100+'%';
   const m=el('div','meta');
-  el('span','badge',lv?NAME[lv]:'Tiada tahap',m);
+  el('span','badge',L(lv?NAME[lv]:'No level'),m);
   el('span','',topic,m).dir='rtl';
   el('span','',(i+1)+' / '+set.length,m);
   if(img){
@@ -553,13 +587,14 @@ function show(){
   mix(opts).forEach(o=>{
     const b=btn(o,'opt',()=>{
       const good=o===opts[0];if(good)score++;
+      st.quiz={k:here,i:i+1,score};save();
       [...l.children].forEach(c=>{c.disabled=true;if(c.dataset.v===opts[0]){c.classList.add('ok');c.textContent='✓ '+c.dataset.v}});
       if(!good){b.classList.add('no');b.textContent='✗ '+o}
       fb.style.color=good?'var(--ok)':'var(--no)';
-      fb.textContent=good?'Betul!':'Salah. Jawapan sebenar: ';
+      fb.textContent=L(good?'Correct!':'Wrong. The correct answer: ');
       if(!good)el('bdi','',opts[0],fb);
       bar.style.width=(i+1)/set.length*100+'%';
-      const nx=btn(i+1<set.length?'Soalan seterusnya':'Lihat keputusan','primary',()=>{++i<set.length?show():end()});
+      const nx=btn(L(i+1<set.length?'Next question':'See result'),'primary',()=>{++i<set.length?show():end()});
       nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest'});
     },l);
     b.dir=dir(o);b.dataset.v=o;
@@ -568,44 +603,51 @@ function show(){
 }
 function end(){
   log('Selesai',{score,total:set.length});
-  st.step++;st.score+=score;st.total+=set.length;
-  st.last='Well done! You scored '+score+' / '+set.length+'.';
+  st.quiz=null;st.step++;st.score+=score;st.total+=set.length;
+  st.last={score,n:set.length};
+  if(st.step>=T.length&&st.t0)st.seconds=Math.round((Date.now()-st.t0)/1000);
   save();
-  if(st.step>=T.length)log('Tamat',{score:st.score,total:st.total});
+  if(st.step>=T.length)log('Tamat',{score:st.score,total:st.total,seconds:st.seconds||''});
   checkpoint();
 }
+const mmss=t=>t?Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'-';
 async function dashboard(box){
   box.innerHTML='';
-  el('h1','','Dashboard',box);
-  if(!SHEET_URL){el('p','','Dashboard belum disambungkan.',box);return}
-  const msg=el('p','','Loading...',box);
+  el('h1','',L('Dashboard'),box);
+  if(!SHEET_URL){el('p','',L('Dashboard is not connected.'),box);return}
+  const msg=el('p','',L('Loading...'),box);
   try{
     const rows=await (await fetch(SHEET_URL)).json();
     const pct=r=>Math.round(r.score/r.total*100);
-    rows.sort((a,b)=>pct(b)-pct(a)||a.time-b.time);
-    msg.textContent=rows.length?'':'Belum ada keputusan. Tekan Refresh.';
+    rows.sort((a,b)=>pct(b)-pct(a)||(a.seconds||1e9)-(b.seconds||1e9)||a.time-b.time);
+    msg.textContent=rows.length?'':L('No results yet. Tap Refresh.');
     const t=el('table','',null,box);
     const row=(cells,tag)=>{const tr=el('tr','',null,t);cells.forEach(c=>el(tag,'',c,tr));return tr};
-    if(rows.length)row(['#','Team','Level','Score'],'th');
-    rows.forEach((r,n)=>{const tr=row([n+1,r.group,r.level,r.score+'/'+r.total+' ('+pct(r)+'%)'],'td');if(r.group===group)tr.className='me'});
-  }catch(e){msg.textContent='Dashboard tidak dapat dimuatkan. Semak internet dan tekan Refresh.'}
+    if(rows.length)row(['#',...['Team','Level','Score','Time'].map(L)],'th');
+    rows.forEach((r,n)=>{const tr=row([n+1,r.group,L(r.level),r.score+'/'+r.total+' ('+pct(r)+'%)',mmss(r.seconds)],'td');if(r.group===group)tr.className='me'});
+  }catch(e){msg.textContent=L('Could not load. Check your internet and tap Refresh.')}
 }
-// Tekan dua kali supaya tidak terpadam secara tidak sengaja
+// PIN admin untuk padam kemajuan pasukan. Tukar sebelum hari explorace.
+const ADMIN_PIN='2468';
 function homeButton(){
-  let sure=false;
-  const b=btn('Homepage (daftar pasukan baru)','link',()=>{
-    if(!sure){sure=true;b.textContent='Tekan sekali lagi: kemajuan pasukan ini akan dipadam';return}
-    st=null;save();home();
+  const b=btn(L('Homepage (admin only)'),'link',()=>{
+    b.remove();
+    const pin=el('input');pin.type='password';pin.inputMode='numeric';pin.placeholder=L('Admin PIN');pin.setAttribute('aria-label',pin.placeholder);
+    const ok=()=>{if(pin.value===ADMIN_PIN){st=null;save();home()}else{pin.value='';pin.placeholder=L('Wrong PIN')}};
+    pin.onkeydown=e=>{if(e.key==='Enter')ok()};
+    btn(L('Delete progress and register again'),'link',ok);
+    pin.focus();
   });
 }
 function finish(){
-  app.innerHTML='';
-  el('h1','','Quest complete!');
+  app.innerHTML='';setDir();
+  el('h1','',L('Quest complete!'));
   el('div','',group);
   el('div','score',st.score+' / '+st.total);
+  el('p','fb',L('Total time: ')+mmss(st.seconds));
   const board=el('div','');
   const refresh=()=>dashboard(board);
-  btn('Refresh dashboard','primary',refresh);
+  btn(L('Refresh dashboard'),'primary',refresh);
   refresh();
   homeButton();
 }
