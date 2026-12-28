@@ -371,10 +371,22 @@ th,td{text-align:start!important}
   transform:scale(1.18);
   box-shadow:0 0 0 4px rgba(245,158,11,.22);
 }
+#mapBtn{position:fixed;right:14px;bottom:14px;width:auto;z-index:20;min-height:52px;padding:6px 20px;background:var(--gold-soft,#fef3c7);font-weight:700}
+#map{position:fixed;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column;padding:12px;gap:10px}
+#map[hidden]{display:none}
+#mapBox{flex:1;overflow:auto;text-align:center}
+#mapImg{width:100%;cursor:zoom-in}
+#mapImg.zoom{width:250%;max-width:none;cursor:zoom-out}
+body{padding-bottom:84px}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<button id="mapBtn">🗺️ Map</button>
+<div id="map" hidden>
+  <button id="mapClose" class="primary">✕ Back to quiz</button>
+  <div id="mapBox"><img id="mapImg" alt="Map"></div>
+</div>
 <script>
 // Setiap soalan: [tahap, soalan, [JAWAPAN BETUL dahulu, pilihan lain...], fail gambar, nota gambar]
 // Pilihan dikocok secara automatik semasa kuiz.
@@ -447,6 +459,7 @@ function el(tag,cls,text,parent=app){const e=document.createElement(tag);if(cls)
 let lang='en';
 try{lang=localStorage.getItem('qq-lang')||'en'}catch(e){}
 const AR={
+'Map':'الْخَرِيطَةُ','Back to quiz':'الْعَوْدَةُ إِلَى الْمُسَابَقَةِ',
 'Name your team':'اُكْتُبِ اسْمَ فَرِيقِكَ','Team name':'اِسْمُ الْفَرِيقِ','Team number':'رَقْمُ الْفَرِيقِ','Choose your level':'اِخْتَرْ مُسْتَوَاكَ',
 'Beginner':'مُبْتَدِئٌ','Intermediate':'مُتَوَسِّطٌ','Upper Intermediate':'فَوْقَ الْمُتَوَسِّطِ','All Levels':'كُلُّ الْمُسْتَوَيَاتِ','No level':'بِدُونِ مُسْتَوًى',
 'Checkpoint':'الْمَحَطَّةُ','Enter the secret code':'أَدْخِلِ الرَّمْزَ السِّرِّيَّ','Wrong code. Check the clue and try again.':'الرَّمْزُ خَطَأٌ. اِقْرَأِ التَّلْمِيحَ وَحَاوِلْ مَرَّةً أُخْرَى.','Get questions':'اُحْصُلْ عَلَى الْأَسْئِلَةِ',
@@ -456,7 +469,15 @@ const AR={
 'Team':'الْفَرِيقُ','Level':'الْمُسْتَوَى','Score':'النَّتِيجَةُ','Time':'الْوَقْتُ','Could not load. Check your internet and tap Refresh.':'تَعَذَّرَ التَّحْمِيلُ. تَأَكَّدْ مِنَ الْإِنْتَرْنِتِ.','Refresh dashboard':'تَحْدِيثُ النَّتَائِجِ',
 'Homepage (admin only)':'الصَّفْحَةُ الرَّئِيسِيَّةُ (لِلْمُشْرِفِ فَقَطْ)','Admin PIN':'رَمْزُ الْمُشْرِفِ','Wrong PIN':'الرَّمْزُ خَطَأٌ','Delete progress and register again':'اِمْسَحِ التَّقَدُّمَ وَسَجِّلْ مِنْ جَدِيدٍ'};
 const L=x=>lang==='ar'&&AR[x]||x;
-const setDir=()=>{app.dir=lang==='ar'?'rtl':'ltr';document.documentElement&&(document.documentElement.lang=lang)};
+const $=id=>document.getElementById(id);
+$('mapBtn').onclick=()=>{$('map').hidden=false};
+$('mapClose').onclick=()=>{$('map').hidden=true};
+// Terima peta.jpeg, peta.jpg atau peta.png
+const MAPS=['images/peta.jpeg','images/peta.jpg','images/peta.png'];let mapNo=0;
+$('mapImg').onerror=()=>{if(++mapNo<MAPS.length)$('mapImg').src=MAPS[mapNo]};
+$('mapImg').src=MAPS[0];
+$('mapImg').onclick=()=>$('mapImg').classList.toggle('zoom');
+const setDir=()=>{$('mapBtn').textContent='🗺️ '+L('Map');$('mapClose').textContent='✕ '+L('Back to quiz');app.dir=lang==='ar'?'rtl':'ltr';document.documentElement&&(document.documentElement.lang=lang)};
 function btn(text,cls,fn,parent){const b=el('button',cls,text,parent);b.onclick=fn;return b}
 
 let level='';
