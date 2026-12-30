@@ -543,13 +543,16 @@ function home(){
   el('p','',L('Name your team')).style.textAlign='center';
   const name=el('input');name.maxLength=40;name.placeholder=L('Team name');name.setAttribute('aria-label',name.placeholder);
   const num=el('input');num.type='number';num.min=1;num.placeholder=L('Team number');num.setAttribute('aria-label',num.placeholder);num.style.marginTop='10px';
+  const sess=el('input');sess.maxLength=20;sess.placeholder='Session code (e.g. ARAB1)';sess.setAttribute('aria-label','Session code');sess.style.marginTop='10px';
   el('p','',L('Choose your level')).style.textAlign='center';
   const l=el('div','list');
   ['A1','A2','B1',''].forEach(v=>btn(L(v?NAME[v]:'All Levels'),v?'topic':'primary',()=>{
     const n=parseInt(num.value,10);
     if(!name.value.trim()){name.focus();return}
     if(!(n>0)){num.focus();return}
-    st={group:name.value.trim(),num:n,level:v,step:0,score:0,total:0,last:'',t0:Date.now()};save();
+    const sc=sess.value.trim().toUpperCase();
+    if(!sc){sess.focus();return}
+    st={group:name.value.trim(),num:n,session:sc,level:v,step:0,score:0,total:0,last:''};save();
     level=v;group=st.group+' (#'+n+')';here=-1;
     log('Daftar');
     checkpoint();
