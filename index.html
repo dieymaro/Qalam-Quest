@@ -493,7 +493,14 @@ let group='';
 try{group=localStorage.getItem('qq-group')||''}catch(e){}
 function log(status,extra){
   if(!SHEET_URL)return;
-  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({group,place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],level:NAME[level]||'All Levels',status,...extra})}).catch(()=>{});
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({
+    session:st?st.session:'',
+    group,
+    place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],
+    level:NAME[level]||'Semua Tahap',
+    status,
+    ...extra
+  })}).catch(()=>{});
 }
 // KLU ke setiap tempat mengikut tahap (ikut susunan T). "All Levels" guna klu A2.
 const CLUE={
@@ -641,7 +648,8 @@ async function dashboard(box){
   if(!SHEET_URL){el('p','',L('Dashboard is not connected.'),box);return}
   const msg=el('p','',L('Loading...'),box);
   try{
-    const rows=await (await fetch(SHEET_URL)).json();
+    const all=await (await fetch(SHEET_URL)).json();
+    const rows=all.filter(r=>!r.session||r.session===st.session);
     const pct=r=>Math.round(r.score/r.total*100);
     rows.sort((a,b)=>pct(b)-pct(a)||(a.seconds||1e9)-(b.seconds||1e9)||a.time-b.time);
     msg.textContent=rows.length?'':L('No results yet. Tap Refresh.');
