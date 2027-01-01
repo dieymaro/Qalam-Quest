@@ -378,6 +378,10 @@ th,td{text-align:start!important}
 #mapImg{width:100%;cursor:zoom-in}
 #mapImg.zoom{width:250%;max-width:none;cursor:zoom-out}
 body{padding-bottom:84px}
+.logos{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px}
+.logos img{height:76px;max-width:30%;object-fit:contain}
+.video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+.novideo{display:flex;align-items:center;justify-content:center;border:2px dashed var(--line)}
 </style>
 </head>
 <body>
@@ -459,6 +463,7 @@ function el(tag,cls,text,parent=app){const e=document.createElement(tag);if(cls)
 let lang='en';
 try{lang=localStorage.getItem('qq-lang')||'en'}catch(e){}
 const AR={
+'Learn Arabic. Explore. Win!':'تَعَلَّمِ الْعَرَبِيَّةَ، وَاسْتَكْشِفْ، وَفُزْ!','Watch before you start':'شَاهِدْ قَبْلَ أَنْ تَبْدَأَ','Video coming soon':'الْفِيدْيُو قَرِيبًا','Start Explorace':'اِبْدَأِ الْمُغَامَرَةَ','Watch the guide again':'شَاهِدِ الدَّلِيلَ مَرَّةً أُخْرَى',
 'Map':'الْخَرِيطَةُ','Back to quiz':'الْعَوْدَةُ إِلَى الْمُسَابَقَةِ',
 'Name your team':'اُكْتُبِ اسْمَ فَرِيقِكَ','Team name':'اِسْمُ الْفَرِيقِ','Team number':'رَقْمُ الْفَرِيقِ','Choose your level':'اِخْتَرْ مُسْتَوَاكَ',
 'Beginner':'مُبْتَدِئٌ','Intermediate':'مُتَوَسِّطٌ','Upper Intermediate':'فَوْقَ الْمُتَوَسِّطِ','All Levels':'كُلُّ الْمُسْتَوَيَاتِ','No level':'بِدُونِ مُسْتَوًى',
@@ -493,14 +498,7 @@ let group='';
 try{group=localStorage.getItem('qq-group')||''}catch(e){}
 function log(status,extra){
   if(!SHEET_URL)return;
-  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({
-    session:st?st.session:'',
-    group,
-    place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],
-    level:NAME[level]||'Semua Tahap',
-    status,
-    ...extra
-  })}).catch(()=>{});
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({group,place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],level:NAME[level]||'All Levels',status,...extra})}).catch(()=>{});
 }
 // KLU ke setiap tempat mengikut tahap (ikut susunan T). "All Levels" guna klu A2.
 const CLUE={
@@ -538,6 +536,27 @@ const save=()=>{try{localStorage.setItem('qq-state',JSON.stringify(st))}catch(e)
 // Giliran: pasukan 1 mula di tempat 1, pasukan 2 di tempat 2, dan seterusnya
 const current=()=>(st.num-1+st.step)%T.length;
 
+// VIDEO PANDUAN: tampal pautan YouTube di antara tanda petik
+const VIDEO='https://youtu.be/AaajKNVW3Cw';
+// LOGO: letak dalam folder images. Fail yang tiada akan disorokkan.
+const LOGOS=['images/logo1.png','images/logo2.png','images/logo3.png'];
+function welcome(){
+  app.innerHTML='';setDir();
+  const bar=el('div','langs');
+  [['en','English'],['ar','العربية']].forEach(([c,n])=>btn(n,c===lang?'primary':'',()=>{
+    lang=c;try{localStorage.setItem('qq-lang',c)}catch(e){}welcome();
+  },bar));
+  const row=el('div','logos');
+  LOGOS.forEach(src=>{const im=el('img','',null,row);im.alt='Logo';im.onerror=()=>im.remove();im.src=src});
+  el('h1','','Qalam Quest');
+  el('p','',L('Learn Arabic. Explore. Win!')).style.textAlign='center';
+  el('p','fb',L('Watch before you start'));
+  const id=(VIDEO.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+  if(id){const f=el('iframe','video');f.src='https://www.youtube-nocookie.com/embed/'+id;f.title='Video';f.allow='fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true}
+  else el('div','video novideo',L('Video coming soon'));
+  const l=el('div','list');
+  btn(L('Start Explorace'),'primary',()=>{home();scrollTo(0,0)},l);
+}
 function home(){
   app.innerHTML='';
   el('h1','','Qalam Quest');
@@ -550,20 +569,18 @@ function home(){
   el('p','',L('Name your team')).style.textAlign='center';
   const name=el('input');name.maxLength=40;name.placeholder=L('Team name');name.setAttribute('aria-label',name.placeholder);
   const num=el('input');num.type='number';num.min=1;num.placeholder=L('Team number');num.setAttribute('aria-label',num.placeholder);num.style.marginTop='10px';
-  const sess=el('input');sess.maxLength=20;sess.placeholder='Session code (e.g. ARAB1)';sess.setAttribute('aria-label','Session code');sess.style.marginTop='10px';
   el('p','',L('Choose your level')).style.textAlign='center';
   const l=el('div','list');
   ['A1','A2','B1',''].forEach(v=>btn(L(v?NAME[v]:'All Levels'),v?'topic':'primary',()=>{
     const n=parseInt(num.value,10);
     if(!name.value.trim()){name.focus();return}
     if(!(n>0)){num.focus();return}
-    const sc=sess.value.trim().toUpperCase();
-    if(!sc){sess.focus();return}
-    st={group:name.value.trim(),num:n,session:sc,level:v,step:0,score:0,total:0,last:''};save();
+    st={group:name.value.trim(),num:n,level:v,step:0,score:0,total:0,last:'',t0:Date.now()};save();
     level=v;group=st.group+' (#'+n+')';here=-1;
     log('Daftar');
     checkpoint();
   },l));
+  btn(L('Watch the guide again'),'link',welcome);
 }
 function checkpoint(){
   if(st.step>=T.length)return finish();
@@ -648,8 +665,7 @@ async function dashboard(box){
   if(!SHEET_URL){el('p','',L('Dashboard is not connected.'),box);return}
   const msg=el('p','',L('Loading...'),box);
   try{
-    const all=await (await fetch(SHEET_URL)).json();
-    const rows=all.filter(r=>!r.session||r.session===st.session);
+    const rows=await (await fetch(SHEET_URL)).json();
     const pct=r=>Math.round(r.score/r.total*100);
     rows.sort((a,b)=>pct(b)-pct(a)||(a.seconds||1e9)-(b.seconds||1e9)||a.time-b.time);
     msg.textContent=rows.length?'':L('No results yet. Tap Refresh.');
@@ -665,7 +681,7 @@ function homeButton(){
   const b=btn(L('Homepage (admin only)'),'link',()=>{
     b.remove();
     const pin=el('input');pin.type='password';pin.inputMode='numeric';pin.placeholder=L('Admin PIN');pin.setAttribute('aria-label',pin.placeholder);
-    const ok=()=>{if(pin.value===ADMIN_PIN){st=null;save();home()}else{pin.value='';pin.placeholder=L('Wrong PIN')}};
+    const ok=()=>{if(pin.value===ADMIN_PIN){st=null;save();welcome()}else{pin.value='';pin.placeholder=L('Wrong PIN')}};
     pin.onkeydown=e=>{if(e.key==='Enter')ok()};
     btn(L('Delete progress and register again'),'link',ok);
     pin.focus();
@@ -684,7 +700,7 @@ function finish(){
   homeButton();
 }
 try{st=JSON.parse(localStorage.getItem('qq-state'))}catch(e){}
-if(st){level=st.level;group=st.group+' (#'+st.num+')';checkpoint()}else home();
+if(st){level=st.level;group=st.group+' (#'+st.num+')';checkpoint()}else welcome();
 </script>
 </body>
 </html>
