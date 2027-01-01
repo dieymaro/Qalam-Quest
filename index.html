@@ -30,7 +30,7 @@ body{
   align-items:flex-start;
   color:var(--ink);
   font-family:'Baloo Bhaijaan 2','Noto Naskh Arabic',sans-serif;
-  padding:20px 14px 40px;
+  padding:20px 14px 84px;
   background:
     linear-gradient(rgba(230,242,240,0.82), rgba(230,242,240,0.82)),
     url('images/bg.png') center/cover no-repeat fixed;
@@ -337,7 +337,7 @@ th,td{text-align:start!important}
   25%{transform:translateX(-5px)}
   75%{transform:translateX(5px)}
 }
-  .steps{
+.steps{
   display:flex;
   justify-content:center;
   align-items:center;
@@ -377,7 +377,6 @@ th,td{text-align:start!important}
 #mapBox{flex:1;overflow:auto;text-align:center}
 #mapImg{width:100%;cursor:zoom-in}
 #mapImg.zoom{width:250%;max-width:none;cursor:zoom-out}
-body{padding-bottom:84px}
 .logos{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px}
 .logos img{height:76px;max-width:30%;object-fit:contain}
 .video{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
@@ -465,7 +464,7 @@ try{lang=localStorage.getItem('qq-lang')||'en'}catch(e){}
 const AR={
 'Learn Arabic. Explore. Win!':'تَعَلَّمِ الْعَرَبِيَّةَ، وَاسْتَكْشِفْ، وَفُزْ!','Watch before you start':'شَاهِدْ قَبْلَ أَنْ تَبْدَأَ','Video coming soon':'الْفِيدْيُو قَرِيبًا','Start Explorace':'اِبْدَأِ الْمُغَامَرَةَ','Watch the guide again':'شَاهِدِ الدَّلِيلَ مَرَّةً أُخْرَى',
 'Map':'الْخَرِيطَةُ','Back to quiz':'الْعَوْدَةُ إِلَى الْمُسَابَقَةِ',
-'Name your team':'اُكْتُبِ اسْمَ فَرِيقِكَ','Team name':'اِسْمُ الْفَرِيقِ','Team number':'رَقْمُ الْفَرِيقِ','Choose your level':'اِخْتَرْ مُسْتَوَاكَ',
+'Name your team':'اُكْتُبِ اسْمَ فَرِيقِكَ','Team name':'اِسْمُ الْفَرِيقِ','Team number':'رَقْمُ الْفَرِيقِ','Session code (e.g. ARAB1)':'رَمْزُ الْجَلْسَةِ (مِثَال: ARAB1)','Choose your level':'اِخْتَرْ مُسْتَوَاكَ',
 'Beginner':'مُبْتَدِئٌ','Intermediate':'مُتَوَسِّطٌ','Upper Intermediate':'فَوْقَ الْمُتَوَسِّطِ','All Levels':'كُلُّ الْمُسْتَوَيَاتِ','No level':'بِدُونِ مُسْتَوًى',
 'Checkpoint':'الْمَحَطَّةُ','Enter the secret code':'أَدْخِلِ الرَّمْزَ السِّرِّيَّ','Wrong code. Check the clue and try again.':'الرَّمْزُ خَطَأٌ. اِقْرَأِ التَّلْمِيحَ وَحَاوِلْ مَرَّةً أُخْرَى.','Get questions':'اُحْصُلْ عَلَى الْأَسْئِلَةِ',
 'Correct!':'صَحِيحٌ!','Wrong. The correct answer: ':'خَطَأٌ. الْإِجَابَةُ الصَّحِيحَةُ: ','Next question':'السُّؤَالُ التَّالِي','See result':'اُنْظُرِ النَّتِيجَةَ',
@@ -498,7 +497,14 @@ let group='';
 try{group=localStorage.getItem('qq-group')||''}catch(e){}
 function log(status,extra){
   if(!SHEET_URL)return;
-  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({group,place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],level:NAME[level]||'All Levels',status,...extra})}).catch(()=>{});
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({
+    session:st?st.session:'',
+    group,
+    place:status==='Daftar'?'-':here<0?'Semua Tempat':T[here][0],
+    level:NAME[level]||'All Levels',
+    status,
+    ...extra
+  })}).catch(()=>{});
 }
 // KLU ke setiap tempat mengikut tahap (ikut susunan T). "All Levels" guna klu A2.
 const CLUE={
@@ -552,8 +558,16 @@ function welcome(){
   el('p','',L('Learn Arabic. Explore. Win!')).style.textAlign='center';
   el('p','fb',L('Watch before you start'));
   const id=(VIDEO.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
-  if(id){const f=el('iframe','video');f.src='https://www.youtube-nocookie.com/embed/'+id;f.title='Video';f.allow='fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true}
-  else el('div','video novideo',L('Video coming soon'));
+  if(id){
+    const f=el('iframe','video');
+    f.src='https://www.youtube.com/embed/'+id+'?rel=0';
+    f.title='Video';
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen=true;
+  } else {
+    el('div','video novideo',L('Video coming soon'));
+  }
   const l=el('div','list');
   btn(L('Start Explorace'),'primary',()=>{home();scrollTo(0,0)},l);
 }
@@ -563,19 +577,22 @@ function home(){
   setDir();
   const bahasa=el('div','langs');
   [['en','English'],['ar','العربية']].forEach(([c,n])=>btn(n,c===lang?'primary':'',()=>{
-    const a=name.value,b=num.value;lang=c;try{localStorage.setItem('qq-lang',c)}catch(e){}
-    home();const f=app.children;[...f].filter(x=>x.tagName==='INPUT').forEach((x,k)=>x.value=k?b:a);
+    const a=name.value,b=num.value,s=sess.value;lang=c;try{localStorage.setItem('qq-lang',c)}catch(e){}
+    home();const f=app.children;[...f].filter(x=>x.tagName==='INPUT').forEach((x,k)=>x.value=[a,b,s][k]||'');
   },bahasa));
   el('p','',L('Name your team')).style.textAlign='center';
   const name=el('input');name.maxLength=40;name.placeholder=L('Team name');name.setAttribute('aria-label',name.placeholder);
   const num=el('input');num.type='number';num.min=1;num.placeholder=L('Team number');num.setAttribute('aria-label',num.placeholder);num.style.marginTop='10px';
+  const sess=el('input');sess.maxLength=20;sess.placeholder=L('Session code (e.g. ARAB1)');sess.setAttribute('aria-label',sess.placeholder);sess.style.marginTop='10px';
   el('p','',L('Choose your level')).style.textAlign='center';
   const l=el('div','list');
   ['A1','A2','B1',''].forEach(v=>btn(L(v?NAME[v]:'All Levels'),v?'topic':'primary',()=>{
     const n=parseInt(num.value,10);
     if(!name.value.trim()){name.focus();return}
     if(!(n>0)){num.focus();return}
-    st={group:name.value.trim(),num:n,level:v,step:0,score:0,total:0,last:'',t0:Date.now()};save();
+    const sc=sess.value.trim().toUpperCase();
+    if(!sc){sess.focus();return}
+    st={group:name.value.trim(),num:n,session:sc,level:v,step:0,score:0,total:0,last:'',t0:Date.now()};save();
     level=v;group=st.group+' (#'+n+')';here=-1;
     log('Daftar');
     checkpoint();
@@ -587,7 +604,7 @@ function checkpoint(){
   if(st.quiz)return start(st.quiz.k);
   app.innerHTML='';setDir();
   el('h1','',L('Checkpoint')+' '+(st.step+1)+' / '+T.length);
-  el('div','',group);
+  el('div','',group+(st.session?' • '+st.session:''));
   const dots=el('div','steps');
   for(let d=0;d<T.length;d++){
     const cls=d<st.step?'step done':d===st.step?'step now':'step';
@@ -665,7 +682,8 @@ async function dashboard(box){
   if(!SHEET_URL){el('p','',L('Dashboard is not connected.'),box);return}
   const msg=el('p','',L('Loading...'),box);
   try{
-    const rows=await (await fetch(SHEET_URL)).json();
+    const all=await (await fetch(SHEET_URL)).json();
+    const rows=all.filter(r=>!r.session||r.session===(st&&st.session));
     const pct=r=>Math.round(r.score/r.total*100);
     rows.sort((a,b)=>pct(b)-pct(a)||(a.seconds||1e9)-(b.seconds||1e9)||a.time-b.time);
     msg.textContent=rows.length?'':L('No results yet. Tap Refresh.');
@@ -690,7 +708,7 @@ function homeButton(){
 function finish(){
   app.innerHTML='';setDir();
   el('h1','',L('Quest complete!'));
-  el('div','',group);
+  el('div','',group+(st.session?' • '+st.session:''));
   el('div','score',st.score+' / '+st.total);
   el('p','fb',L('Total time: ')+mmss(st.seconds));
   const board=el('div','');
